@@ -80,6 +80,17 @@
       </File>
     </VirtualDirectory>
   </VirtualDirectory>
+  <DebugSessions>
+    <watchExpressions>rf_2g4_mgr:1;rx_ble_adv_data_buf:1</watchExpressions>
+    <memoryExpressions>0x42000000;0x200000fc;0x42000000;0x20000a1c</memoryExpressions>
+    <statistics>;;32;;MHZ;;up</statistics>
+    <peripheralTabs/>
+    <WatchDisplayFormat>1</WatchDisplayFormat>
+    <LocalDisplayFormat>1</LocalDisplayFormat>
+    <debugLayout/>
+    <memoryTabColSizeExpressions>100:8;100:8;100:8;100:8;</memoryTabColSizeExpressions>
+    <QuickWatchDisplayFormat>1</QuickWatchDisplayFormat>
+  </DebugSessions>
   <BuildConfigs>
     <BuildConfig Name="BuildSet">
       <Target>
@@ -214,6 +225,8 @@
         <AutoLDFile>no</AutoLDFile>
         <LinkType/>
         <IncludeAllLibs>no</IncludeAllLibs>
+        <LinkSpecsType>none</LinkSpecsType>
+        <LinkUseNewlibNano>no</LinkUseNewlibNano>
       </Linker>
       <Debug>
         <LoadApplicationAtStartup>yes</LoadApplicationAtStartup>
@@ -286,7 +299,7 @@
         <InitFile/>
         <PreInit/>
         <Erase>Erase Sectors</Erase>
-        <Algorithms Path="">$(CDKPath)/CSKY/Flash/dl2flash.elf</Algorithms>
+        <Algorithms Path="">$(ProjectPath)/dl2flash.elf</Algorithms>
         <Program>yes</Program>
         <Verify>yes</Verify>
         <ResetAndRun>yes</ResetAndRun>
@@ -300,15 +313,4 @@
       </Flash>
     </BuildConfig>
   </BuildConfigs>
-  <DebugSessions>
-    <watchExpressions>rf_2g4_mgr:1;rx_ble_adv_data_buf:1</watchExpressions>
-    <memoryExpressions>0x42000000;0x200000fc;0x42000000;0x20000a1c</memoryExpressions>
-    <statistics>;;32;;MHZ;;up</statistics>
-    <peripheralTabs/>
-    <WatchDisplayFormat>1</WatchDisplayFormat>
-    <LocalDisplayFormat>1</LocalDisplayFormat>
-    <debugLayout/>
-    <memoryTabColSizeExpressions>100:8;100:8;100:8;100:8;</memoryTabColSizeExpressions>
-    <QuickWatchDisplayFormat>1</QuickWatchDisplayFormat>
-  </DebugSessions>
 </Project>

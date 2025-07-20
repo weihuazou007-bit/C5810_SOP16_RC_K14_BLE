@@ -65,11 +65,11 @@ static uint32_t s_key_scan_get_bitmap_value(void)
     omw_gpio_set_output(OMW_GPIO_PIN18, HIGH);
     omw_gpio_set_output(OMW_GPIO_PIN19, HIGH);
     // 读取0、1的电平状态
-    if (omw_gpio_read_input_data(OMW_GPIO_PIN0) == LOW)
+    if (omw_gpio_read_input_data(OMW_GPIO_PIN4) == LOW)
     {
         key_value |= KEY_S13;
     }
-    if (omw_gpio_read_input_data(OMW_GPIO_PIN1) == LOW)
+    if (omw_gpio_read_input_data(OMW_GPIO_PIN5) == LOW)
     {
         key_value |= KEY_S14;
     }
@@ -81,11 +81,11 @@ static uint32_t s_key_scan_get_bitmap_value(void)
         omw_gpio_set_output(OMW_GPIO_PIN18, HIGH);
         omw_gpio_set_output(OMW_GPIO_PIN19, HIGH);
         // 读取0、1、2的电平状态
-        if (omw_gpio_read_input_data(OMW_GPIO_PIN0) == LOW)
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN4) == LOW)
         {
             key_value |= KEY_S1;
         }
-        if (omw_gpio_read_input_data(OMW_GPIO_PIN1) == LOW)
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN5) == LOW)
         {
             key_value |= KEY_S5;
         }
@@ -99,11 +99,11 @@ static uint32_t s_key_scan_get_bitmap_value(void)
         omw_gpio_set_output(OMW_GPIO_PIN18, HIGH);
         omw_gpio_set_output(OMW_GPIO_PIN19, HIGH);
         // 读取0、1、2的电平状态
-        if (omw_gpio_read_input_data(OMW_GPIO_PIN0) == LOW)
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN4) == LOW)
         {
             key_value |= KEY_S2;
         }   
-        if (omw_gpio_read_input_data(OMW_GPIO_PIN1) == LOW)
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN5) == LOW)
         {
             key_value |= KEY_S6;
         }
@@ -117,12 +117,12 @@ static uint32_t s_key_scan_get_bitmap_value(void)
         omw_gpio_set_output(OMW_GPIO_PIN18,LOW);
         omw_gpio_set_output(OMW_GPIO_PIN19,HIGH);
         //读取0、1、2的电平状态
-        if (omw_gpio_read_input_data(OMW_GPIO_PIN0) == LOW)
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN4) == LOW)
         {
             key_value |= KEY_S3;
         }
 
-        if (omw_gpio_read_input_data(OMW_GPIO_PIN1) == LOW)
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN5) == LOW)
         {
             key_value |= KEY_S7;
         }
@@ -136,12 +136,12 @@ static uint32_t s_key_scan_get_bitmap_value(void)
         omw_gpio_set_output(OMW_GPIO_PIN18,HIGH);
         omw_gpio_set_output(OMW_GPIO_PIN19,LOW);
         //读取0、1、2的电平状态
-        if (omw_gpio_read_input_data(OMW_GPIO_PIN0) == LOW)
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN4) == LOW)
         {
             key_value |= KEY_S4;
         }
 
-        if (omw_gpio_read_input_data(OMW_GPIO_PIN1) == LOW)
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN5) == LOW)
         {
             key_value |= KEY_S8;
         }

@@ -589,6 +589,7 @@ int main(void)
             {
 // printf("key_scan_value: %08X, change_flg: %08X, pressed_cnt: %d\n", g_key_scan_value.value, g_key_scan_value.change_flg, g_key_scan_value.pressed_cnt);
                 // omw_sleep_goto_sleep();
+                // printf("222222222222222\n");
 #if DEVELOPMENT_BOARDS_ENABLE // 开发板亮灯（负逻辑）
                 omw_gpio_set_output(OMW_GPIO_PIN17, HIGH);
 #else // 芯片亮灯（正逻辑）

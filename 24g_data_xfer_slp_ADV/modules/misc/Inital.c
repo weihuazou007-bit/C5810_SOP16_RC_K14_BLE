@@ -21,8 +21,12 @@ void hc_gpio_init(void)
 	omw_gpio_set_output_en(OMW_GPIO_PIN9, ENABLE);
 	omw_gpio_set_output_en(OMW_GPIO_PIN18, ENABLE);
 	omw_gpio_set_output_en(OMW_GPIO_PIN19, ENABLE);
-	//使能LED的IO
+	// 使能LED的IO
 	omw_gpio_set_output_en(OMW_GPIO_PIN17, ENABLE);
+
+	omw_gpio_init(OMW_GPIO_PIN4, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
+	omw_gpio_init(OMW_GPIO_PIN5, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
+	omw_gpio_init(OMW_GPIO_PIN2, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
 
 #else // 芯片
 //设置列IO的输出使能，10，11，12，14
@@ -30,13 +34,13 @@ void hc_gpio_init(void)
 	omw_gpio_set_output_en(OMW_GPIO_PIN11, ENABLE);
 	omw_gpio_set_output_en(OMW_GPIO_PIN12, ENABLE);
 	omw_gpio_set_output_en(OMW_GPIO_PIN14, ENABLE);
-	//使能LED的IO
+	// 使能LED的IO
 	omw_gpio_set_output_en(OMW_GPIO_PIN15, ENABLE);
-#endif
 	// 设置0、1、2为输入上拉高电平
 	omw_gpio_init(OMW_GPIO_PIN0, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
 	omw_gpio_init(OMW_GPIO_PIN1, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
 	omw_gpio_init(OMW_GPIO_PIN2, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
+#endif
 }
 
 void hc_irq_init(void)
