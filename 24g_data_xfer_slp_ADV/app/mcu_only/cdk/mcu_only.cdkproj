@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project Name="mcu_only" Version="1" Language="C" Type="Application Without OS">
+  <Description/>
+  <Dependencies Name="Debug"/>
+  <VirtualDirectory Name="app">
+    <File Name="../app_main.c">
+      <FileOption/>
+    </File>
+  </VirtualDirectory>
+  <VirtualDirectory Name="modules">
+    <VirtualDirectory Name="core">
+      <VirtualDirectory Name="riscv">
+        <VirtualDirectory Name="E902">
+          <VirtualDirectory Name="t1001">
+            <File Name="../../../modules/core/riscv/E902/t1001/crt0.S">
+              <FileOption/>
+            </File>
+            <File Name="../../../modules/core/riscv/E902/t1001/startup.c">
+              <FileOption/>
+            </File>
+          </VirtualDirectory>
+        </VirtualDirectory>
+      </VirtualDirectory>
+      <VirtualDirectory Name="t1001">
+        <File Name="../../../modules/core/t1001/system.c">
+          <FileOption/>
+        </File>
+        <File Name="../../../modules/core/t1001/t1001_it.c">
+          <FileOption/>
+        </File>
+        <File Name="../../../modules/core/t1001/t1001_rtc.c">
+          <FileOption/>
+        </File>
+        <File Name="../../../modules/core/t1001/t1001_vtimer.c">
+          <FileOption/>
+        </File>
+      </VirtualDirectory>
+    </VirtualDirectory>
+    <VirtualDirectory Name="drv">
+      <File Name="../../../modules/drv/omw_flash.c">
+        <FileOption/>
+      </File>
+      <File Name="../../../modules/drv/omw_gpio.c">
+        <FileOption/>
+      </File>
+      <File Name="../../../modules/drv/omw_uart.c">
+        <FileOption/>
+      </File>
+      <VirtualDirectory Name="t1001">
+        <File Name="../../../modules/drv/t1001/t1001_gpio.c">
+          <FileOption/>
+        </File>
+        <File Name="../../../modules/drv/t1001/t1001_uart.c">
+          <FileOption/>
+        </File>
+      </VirtualDirectory>
+      <File Name="../../../modules/drv/omw_cmd.c">
+        <FileOption/>
+      </File>
+      <File Name="../../../modules/drv/omw_iic.c">
+        <FileOption/>
+      </File>
+      <File Name="../../../modules/drv/omw_spis.c">
+        <FileOption/>
+      </File>
+      <File Name="../../../modules/drv/omw_clkcal.c">
+        <FileOption/>
+      </File>
+      <File Name="../../../modules/drv/omw_gpadc.c">
+        <FileOption/>
+      </File>
+      <File Name="../../../modules/drv/omw_sdma.c">
+        <FileOption/>
+      </File>
+      <File Name="../../../modules/drv/omw_spim.c">
+        <FileOption/>
+      </File>
+      <File Name="../../../modules/drv/omw_timer.c">
+        <FileOption/>
+      </File>
+      <File Name="../../../modules/drv/omw_wdt.c">
+        <FileOption/>
+      </File>
+      <File Name="../../../modules/drv/omw_sys.c">
+        <FileOption/>
+      </File>
+    </VirtualDirectory>
+    <VirtualDirectory Name="misc">
+      <File Name="../../../modules/misc/omw_dbg.c">
+        <FileOption/>
+      </File>
+    </VirtualDirectory>
+  </VirtualDirectory>
+  <MonitorProgress>
+    <DebugLaunch>90</DebugLaunch>
+    <FlashOperate>78</FlashOperate>
+  </MonitorProgress>
+  <Dependencies Name="BuildSet"/>
+  <VendorInfo>
+    <VendorName>NULL</VendorName>
+  </VendorInfo>
+  <ToolsConfig>
+    <Compiler>
+      <Name>XTGccElfNewlib</Name>
+      <Version>latest</Version>
+    </Compiler>
+  </ToolsConfig>
+  <DebugSessions>
+    <watchExpressions/>
+    <memoryExpressions>;;;</memoryExpressions>
+    <statistics>;;32;;MHZ;</statistics>
+    <peripheralTabs/>
+    <WatchDisplayFormat>1</WatchDisplayFormat>
+    <LocalDisplayFormat>1</LocalDisplayFormat>
+    <debugLayout/>
+    <memoryTabColSizeExpressions>100:8;100:8;100:8;100:8;</memoryTabColSizeExpressions>
+    <QuickWatchDisplayFormat/>
+  </DebugSessions>
+  <BuildConfigs>
+    <BuildConfig Name="BuildSet">
+      <Target>
+        <ROMBank Selected="1">
+          <ROM1>
+            <InUse>no</InUse>
+            <Start>0x0</Start>
+            <Size>0x20000</Size>
+          </ROM1>
+          <ROM2>
+            <InUse>no</InUse>
+            <Start/>
+            <Size/>
+          </ROM2>
+          <ROM3>
+            <InUse>no</InUse>
+            <Start/>
+            <Size/>
+          </ROM3>
+          <ROM4>
+            <InUse>no</InUse>
+            <Start/>
+            <Size/>
+          </ROM4>
+          <ROM5>
+            <InUse>no</InUse>
+            <Start/>
+            <Size/>
+          </ROM5>
+        </ROMBank>
+        <RAMBank>
+          <RAM1>
+            <InUse>yes</InUse>
+            <Start>0x20000000</Start>
+            <Size>0x80000</Size>
+            <Init>yes</Init>
+          </RAM1>
+          <RAM2>
+            <InUse>no</InUse>
+            <Start>0x50000000</Start>
+            <Size>0x800000</Size>
+            <Init>yes</Init>
+          </RAM2>
+          <RAM3>
+            <InUse>no</InUse>
+            <Start>0x60000000</Start>
+            <Size>0x20000</Size>
+            <Init>yes</Init>
+          </RAM3>
+          <RAM4>
+            <InUse>no</InUse>
+            <Start/>
+            <Size/>
+            <Init>yes</Init>
+          </RAM4>
+          <RAM5>
+            <InUse>no</InUse>
+            <Start/>
+            <Size/>
+            <Init>yes</Init>
+          </RAM5>
+        </RAMBank>
+        <CPU>e902m</CPU>
+        <UseMiniLib>yes</UseMiniLib>
+        <Endian>little</Endian>
+        <UseHardFloat>no</UseHardFloat>
+        <UseEnhancedLRW>no</UseEnhancedLRW>
+        <UseContinueBuild>no</UseContinueBuild>
+        <UseSemiHost>no</UseSemiHost>
+      </Target>
+      <Output>
+        <OutputName>$(ProjectName)</OutputName>
+        <Type>Executable</Type>
+        <CreateHexFile>no</CreateHexFile>
+        <CreateBinFile>yes</CreateBinFile>
+        <Preprocessor>no</Preprocessor>
+        <Disassmeble>yes</Disassmeble>
+        <CallGraph>no</CallGraph>
+        <Map>no</Map>
+      </Output>
+      <User>
+        <BeforeCompile>
+          <RunUserProg>no</RunUserProg>
+          <UserProgName/>
+          <IsBatchScript>no</IsBatchScript>
+        </BeforeCompile>
+        <BeforeMake>
+          <RunUserProg>no</RunUserProg>
+          <UserProgName/>
+          <IsBatchScript>no</IsBatchScript>
+        </BeforeMake>
+        <AfterMake>
+          <RunUserProg>no</RunUserProg>
+          <UserProgName/>
+          <IsBatchScript>no</IsBatchScript>
+        </AfterMake>
+        <Tools/>
+      </User>
+      <Compiler>
+        <Define/>
+        <Undefine/>
+        <Optim>Optimize (-O1)</Optim>
+        <DebugLevel>Default (-g)</DebugLevel>
+        <IncludePath>$(ProjectPath);$(ProjectPath)/../../../modules/misc;$(ProjectPath)/../../../rtos;$(ProjectPath)/..;$(ProjectPath)/../../../modules/ble/;$(ProjectPath)/../../../modules/ble/v0;$(ProjectPath)/../../../modules/ble/v0/base;$(ProjectPath)/../../../modules/ble/v0/common;$(ProjectPath)/../../../modules/ble/v0/controller;$(ProjectPath)/../../../modules/ble/v0/drivers;$(ProjectPath)/../../../modules/ble/v0/hci;$(ProjectPath)/../../../modules/ble/v0/host;$(ProjectPath)/../../../modules/ble/v0/utils;$(ProjectPath)/../../../modules/core/riscv/E902;$(ProjectPath)/../../../modules/core/riscv/E902/t1001;$(ProjectPath)/../../../modules/core/t1001;$(ProjectPath)/../../../modules/drv;$(ProjectPath)/../../../modules/drv/t1001;$(ProjectPath)/../../../modules/misc;$(ProjectPath)/../../../rtos/lite_sch;$(ProjectPath)/../../../modules/svc</IncludePath>
+        <OtherFlags>-ffunction-sections -fdata-sections</OtherFlags>
+        <Verbose>no</Verbose>
+        <Ansi>no</Ansi>
+        <Syntax>no</Syntax>
+        <Pedantic>no</Pedantic>
+        <PedanticErr>no</PedanticErr>
+        <InhibitWarn>no</InhibitWarn>
+        <AllWarn>yes</AllWarn>
+        <WarnErr>no</WarnErr>
+        <OneElfS>no</OneElfS>
+        <OneElfSPerData>no</OneElfSPerData>
+        <Fstrict>no</Fstrict>
+      </Compiler>
+      <Asm>
+        <Define/>
+        <Undefine/>
+        <IncludePath>$(ProjectPath);$(ProjectPath)/..;$(ProjectPath)/../../../modules/ble/v0;$(ProjectPath)/../../../modules/ble/v0/base;$(ProjectPath)/../../../modules/ble/v0/common;$(ProjectPath)/../../../modules/ble/v0/controller;$(ProjectPath)/../../../modules/ble/v0/drivers;$(ProjectPath)/../../../modules/ble/v0/hci;$(ProjectPath)/../../../modules/ble/v0/host;$(ProjectPath)/../../../modules/ble/v0/utils;$(ProjectPath)/../../../modules/core/riscv/E902;$(ProjectPath)/../../../modules/core/riscv/E902/t1001;$(ProjectPath)/../../../modules/core/t1001;$(ProjectPath)/../../../modules/drv;$(ProjectPath)/../../../modules/drv/t1001;$(ProjectPath)/../../../modules/misc;$(ProjectPath)/../../../rtos/lite_sch;$(ProjectPath)/../../../modules/svc</IncludePath>
+        <OtherFlags>-ffunction-sections -fdata-sections</OtherFlags>
+        <DebugLevel>gdwarf2</DebugLevel>
+      </Asm>
+      <Linker>
+        <Garbage>yes</Garbage>
+        <Garbage2>yes</Garbage2>
+        <LDFile>$(ProjectPath)/../../../modules/core/t1001/e902.ld</LDFile>
+        <LibName/>
+        <LibPath>../../../modules</LibPath>
+        <OtherFlags/>
+        <AutoLDFile>no</AutoLDFile>
+        <LinkType/>
+        <IncludeAllLibs>no</IncludeAllLibs>
+      </Linker>
+      <Debug>
+        <LoadApplicationAtStartup>yes</LoadApplicationAtStartup>
+        <Connector>ICE</Connector>
+        <StopAt>yes</StopAt>
+        <StopAtText>main</StopAtText>
+        <InitFile>$(ProjectPath)/../gdb.init</InitFile>
+        <PreInit/>
+        <AfterLoadFile/>
+        <AutoRun>yes</AutoRun>
+        <ResetType>Hard Reset</ResetType>
+        <SoftResetVal>0</SoftResetVal>
+        <ResetAfterLoad>no</ResetAfterLoad>
+        <AfterResetFile>$(ProjectPath)/../gdb.init</AfterResetFile>
+        <Dumpcore>no</Dumpcore>
+        <DumpcoreText/>
+        <SVCFile/>
+        <ConfigICE>
+          <IP>localhost</IP>
+          <PORT>1025</PORT>
+          <CPUNumber>0</CPUNumber>
+          <Clock>12000</Clock>
+          <Delay>10</Delay>
+          <NResetDelay>100</NResetDelay>
+          <WaitReset>50</WaitReset>
+          <DDC>yes</DDC>
+          <TRST>no</TRST>
+          <PreReset>no</PreReset>
+          <DebugPrint>no</DebugPrint>
+          <Connect>Normal</Connect>
+          <ResetType>Soft Reset</ResetType>
+          <SoftResetVal>2</SoftResetVal>
+          <RTOSType>Bare Metal</RTOSType>
+          <DownloadToFlash>yes</DownloadToFlash>
+          <ResetAfterConnect>no</ResetAfterConnect>
+          <GDBName/>
+          <GDBServerType>Local</GDBServerType>
+          <OtherFlags/>
+          <ICEEnablePCSampling>no</ICEEnablePCSampling>
+          <ICESamplingFreq>1000</ICESamplingFreq>
+          <RemoteICEEnablePCSampling>no</RemoteICEEnablePCSampling>
+          <RemoteICESamplingPort>1026</RemoteICESamplingPort>
+          <Version>latest</Version>
+          <SupportRemoteICEAsyncDebug>no</SupportRemoteICEAsyncDebug>
+        </ConfigICE>
+        <ConfigSIM>
+          <SIMTarget/>
+          <OtherFlags/>
+          <NoGraphic>yes</NoGraphic>
+          <Log>no</Log>
+          <SimTrace>no</SimTrace>
+          <Version>latest</Version>
+        </ConfigSIM>
+        <ConfigOpenOCD>
+          <OpenOCDExecutablePath/>
+          <OpenOCDLocally>yes</OpenOCDLocally>
+          <OpenOCDTelnetPortEnable>no</OpenOCDTelnetPortEnable>
+          <OpenOCDTelnetPort>4444</OpenOCDTelnetPort>
+          <OpenOCDTclPortEnable>no</OpenOCDTclPortEnable>
+          <OpenOCDTclPort>6666</OpenOCDTclPort>
+          <OpenOCDConfigOptions/>
+          <OpenOCDTimeout>5000</OpenOCDTimeout>
+          <OpenOCDRemoteIP>localhost</OpenOCDRemoteIP>
+          <OpenOCDRemotePort>3333</OpenOCDRemotePort>
+          <PluginID>openocd-sifive</PluginID>
+          <Version>latest</Version>
+        </ConfigOpenOCD>
+      </Debug>
+      <Flash>
+        <InitFile/>
+        <PreInit/>
+        <Erase>Erase Sectors</Erase>
+        <Algorithms Path="">$(CDKPath)/CSKY/Flash/dl2flash.elf</Algorithms>
+        <Program>yes</Program>
+        <Verify>yes</Verify>
+        <ResetAndRun>yes</ResetAndRun>
+        <ResetType>Soft Reset</ResetType>
+        <SoftResetVal>2</SoftResetVal>
+        <FlashIndex>no</FlashIndex>
+        <FlashIndexVal>0</FlashIndexVal>
+        <External>no</External>
+        <Command/>
+        <Arguments/>
+      </Flash>
+    </BuildConfig>
+  </BuildConfigs>
+</Project>
