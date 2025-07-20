@@ -564,7 +564,11 @@ int main(void)
             key_scan();
             if (key_is_pressed() == 1)
             {
-                omw_gpio_set_output(OMW_GPIO_PIN15, HIGH); // gpio15拉高-亮灯
+#if DEVELOPMENT_BOARDS_ENABLE // 开发板亮灯（负逻辑）
+                omw_gpio_set_output(OMW_GPIO_PIN17, LOW);
+#else//芯片亮灯（正逻辑）
+                omw_gpio_set_output(OMW_GPIO_PIN15, HIGH); 
+#endif
                 // printf("key_scan_value: %08X, change_flg: %08X, pressed_cnt: %d\n", g_key_scan_value.value, g_key_scan_value.change_flg, g_key_scan_value.pressed_cnt);
                 omw_timer_it_en(TIMER0, DISABLE);
                 // 组包函数
@@ -581,11 +585,15 @@ int main(void)
                     __WFI();
                 }
             }
-            else//休眠关灯
+            else // 休眠关灯
             {
-                // printf("key_scan_value: %08X, change_flg: %08X, pressed_cnt: %d\n", g_key_scan_value.value, g_key_scan_value.change_flg, g_key_scan_value.pressed_cnt);
+// printf("key_scan_value: %08X, change_flg: %08X, pressed_cnt: %d\n", g_key_scan_value.value, g_key_scan_value.change_flg, g_key_scan_value.pressed_cnt);
                 // omw_sleep_goto_sleep();
-                omw_gpio_set_output(OMW_GPIO_PIN15,LOW);//gpio15拉低-灭灯
+#if DEVELOPMENT_BOARDS_ENABLE // 开发板亮灯（负逻辑）
+                omw_gpio_set_output(OMW_GPIO_PIN17, HIGH);
+#else // 芯片亮灯（正逻辑）
+                omw_gpio_set_output(OMW_GPIO_PIN15, LOW);
+#endif
             }
         }
 

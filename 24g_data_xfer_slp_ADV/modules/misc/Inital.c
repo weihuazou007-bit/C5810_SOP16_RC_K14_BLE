@@ -2,6 +2,7 @@
 #include "omw_timer.h"
 #include "Inital.h"
 #include "key_scan.h"
+#include "omw_config.h"
 
 #define NVIC_EnableIRQ(IRQn) csi_vic_enable_irq(IRQn)
 #define NVIC_SetPriority(IRQn, priority) csi_vic_set_prio(IRQn, priority)
@@ -14,14 +15,29 @@ void hc_gpio_init(void)
 //  omw_gpio_init(OMW_GPIO_PIN19,OMW_GPIO_MODE_IN_PULL_UP,OMW_GPIO_DRIVE_STRENTH0);
 //	omw_gpio_init(OMW_GPIO_PIN20,OMW_GPIO_MODE_IN_PULL_UP,OMW_GPIO_DRIVE_STRENTH0);
 //	omw_gpio_init(OMW_GPIO_PIN21,OMW_GPIO_MODE_IN_PULL_UP,OMW_GPIO_DRIVE_STRENTH0);
+#if DEVELOPMENT_BOARDS_ENABLE // 开发板
+	// 设置列IO的输出使能，8，9，18，19
+	omw_gpio_set_output_en(OMW_GPIO_PIN8, ENABLE);
+	omw_gpio_set_output_en(OMW_GPIO_PIN9, ENABLE);
+	omw_gpio_set_output_en(OMW_GPIO_PIN18, ENABLE);
+	omw_gpio_set_output_en(OMW_GPIO_PIN19, ENABLE);
+	//使能LED的IO
+	omw_gpio_set_output_en(OMW_GPIO_PIN17, ENABLE);
 
-//设置0、1、2为输入上拉高电平
-omw_gpio_init(OMW_GPIO_PIN0, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
-omw_gpio_init(OMW_GPIO_PIN1, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
-omw_gpio_init(OMW_GPIO_PIN2, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
+#else // 芯片
+//设置列IO的输出使能，10，11，12，14
+	omw_gpio_set_output_en(OMW_GPIO_PIN10, ENABLE);
+	omw_gpio_set_output_en(OMW_GPIO_PIN11, ENABLE);
+	omw_gpio_set_output_en(OMW_GPIO_PIN12, ENABLE);
+	omw_gpio_set_output_en(OMW_GPIO_PIN14, ENABLE);
+	//使能LED的IO
+	omw_gpio_set_output_en(OMW_GPIO_PIN15, ENABLE);
+#endif
+	// 设置0、1、2为输入上拉高电平
+	omw_gpio_init(OMW_GPIO_PIN0, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
+	omw_gpio_init(OMW_GPIO_PIN1, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
+	omw_gpio_init(OMW_GPIO_PIN2, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
 }
-
-
 
 void hc_irq_init(void)
 {

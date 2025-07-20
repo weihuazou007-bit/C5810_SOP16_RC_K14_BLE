@@ -6,6 +6,7 @@
 #include "key_scan.h"
 #include "omw_gpio.h"
 #include "t1001_gpio.h"
+#include "omw_config.h"
 
 
 // //#endif /* end of CONFIG_KEYBOARD_SCAN */
@@ -58,178 +59,103 @@ static uint32_t s_key_scan_get_bitmap_value(void)
 {
     uint32_t key_value;
     key_value = KEY_NONE;
-#if 0
-    Y0_OUT_H;
-    Y1_OUT_H;
-    Y2_OUT_H;
-    Y3_OUT_H;
-
-        X0_IN;
-    X1_IN;
-    X2_IN;
-    X3_IN;
-    X4_IN;
-
-    if (X0 == IO_LOW)
+#if DEVELOPMENT_BOARDS_ENABLE//开发板
+    omw_gpio_set_output(OMW_GPIO_PIN8, HIGH);
+    omw_gpio_set_output(OMW_GPIO_PIN9, HIGH);
+    omw_gpio_set_output(OMW_GPIO_PIN18, HIGH);
+    omw_gpio_set_output(OMW_GPIO_PIN19, HIGH);
+    // 读取0、1的电平状态
+    if (omw_gpio_read_input_data(OMW_GPIO_PIN0) == LOW)
     {
-        key_value |= KEY_S5;
+        key_value |= KEY_S13;
     }
-    if (X1 == IO_LOW)
+    if (omw_gpio_read_input_data(OMW_GPIO_PIN1) == LOW)
     {
-        key_value |= KEY_S10;
-    }
-    if (X2 == IO_LOW)
-    {
-        key_value |= KEY_S15;
-    }
-    if (X3 == IO_LOW)
-    {
-        key_value |= KEY_S20;
-    }
-    if (X4 == IO_LOW)
-    {
-        key_value |= KEY_S25;
+        key_value |= KEY_S14;
     }
 
     if (key_value == KEY_NONE)
     {
-        // COL1
-        Y0_OUT_L;
-        Y1_OUT_H;
-        Y2_OUT_H;
-        Y3_OUT_H;
-
-        X0_IN;
-        X1_IN;
-        X2_IN;
-        X3_IN;
-        X4_IN;
-
-        if (X0 == IO_LOW)
+        omw_gpio_set_output(OMW_GPIO_PIN8, LOW);
+        omw_gpio_set_output(OMW_GPIO_PIN9, HIGH);
+        omw_gpio_set_output(OMW_GPIO_PIN18, HIGH);
+        omw_gpio_set_output(OMW_GPIO_PIN19, HIGH);
+        // 读取0、1、2的电平状态
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN0) == LOW)
         {
             key_value |= KEY_S1;
         }
-        if (X1 == IO_LOW)
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN1) == LOW)
         {
-            key_value |= KEY_S6;
+            key_value |= KEY_S5;
         }
-        if (X2 == IO_LOW)
-        {
-            key_value |= KEY_S11;    
-        }
-        if (X3 == IO_LOW)
-        {
-            key_value |= KEY_S16;
-        }
-        if (X4 == IO_LOW)
-        {
-            key_value |= KEY_S21;
-        }
-        
-        Y0_OUT_H;
-        Y1_OUT_L;
-        Y2_OUT_H;
-        Y3_OUT_H;
-
-        X0_IN;
-        X1_IN;
-        X2_IN;
-        X3_IN;
-        X4_IN;
-
-        if (X0 == IO_LOW)
-        {
-            key_value |= KEY_S2;
-        }
-        if (X1 == IO_LOW)
-        {
-            key_value |= KEY_S7;
-        }
-        if (X2 == IO_LOW)
-        {
-            key_value |= KEY_S12;
-        }
-        if (X3 == IO_LOW)
-        {
-            key_value |= KEY_S17;
-        }
-        if (X4 == IO_LOW)
-        {
-            key_value |= KEY_S22;
-        }
-
-
-        Y0_OUT_H;
-        Y1_OUT_H;
-        Y2_OUT_L;
-        Y3_OUT_H;
-
-        X0_IN;
-        X1_IN;
-        X2_IN;
-        X3_IN;
-        X4_IN;
-
-        if (X0 == IO_LOW)
-        {
-            key_value |= KEY_S3;
-        }
-        if (X1 == IO_LOW)
-        {
-            key_value |= KEY_S8;
-        }
-        if (X2 == IO_LOW)
-        {
-            key_value |= KEY_S13;
-        }
-        if (X3 == IO_LOW)
-        {
-            key_value |= KEY_S18;
-        }
-        if (X4 == IO_LOW)
-        {
-            key_value |= KEY_S23;
-        }
-
-        Y0_OUT_H;
-        Y1_OUT_H;
-        Y2_OUT_H;
-        Y3_OUT_L;
-
-        X0_IN;
-        X1_IN;
-        X2_IN;
-        X3_IN;
-        X4_IN;
-
-        if (X0 == IO_LOW)
-        {
-            key_value |= KEY_S4;
-        }
-        if (X1 == IO_LOW)
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN2) == LOW)
         {
             key_value |= KEY_S9;
         }
-        if (X2 == IO_LOW)
+
+        omw_gpio_set_output(OMW_GPIO_PIN8, HIGH);
+        omw_gpio_set_output(OMW_GPIO_PIN9, LOW);
+        omw_gpio_set_output(OMW_GPIO_PIN18, HIGH);
+        omw_gpio_set_output(OMW_GPIO_PIN19, HIGH);
+        // 读取0、1、2的电平状态
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN0) == LOW)
         {
-            key_value |= KEY_S14;
+            key_value |= KEY_S2;
+        }   
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN1) == LOW)
+        {
+            key_value |= KEY_S6;
         }
-        if (X3 == IO_LOW)
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN2) == LOW)
         {
-            key_value |= KEY_S19;
+            key_value |= KEY_S10;
         }
-        if (X4 == IO_LOW)
+
+        omw_gpio_set_output(OMW_GPIO_PIN8,HIGH);
+        omw_gpio_set_output(OMW_GPIO_PIN9,HIGH);
+        omw_gpio_set_output(OMW_GPIO_PIN18,LOW);
+        omw_gpio_set_output(OMW_GPIO_PIN19,HIGH);
+        //读取0、1、2的电平状态
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN0) == LOW)
         {
-            key_value |= KEY_S24;
+            key_value |= KEY_S3;
+        }
+
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN1) == LOW)
+        {
+            key_value |= KEY_S7;
+        }
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN2) == LOW)
+        {
+            key_value |= KEY_S11;
+        }
+        //设置10、11、12为高，14为低电平
+        omw_gpio_set_output(OMW_GPIO_PIN8,HIGH);
+        omw_gpio_set_output(OMW_GPIO_PIN9,HIGH);
+        omw_gpio_set_output(OMW_GPIO_PIN18,HIGH);
+        omw_gpio_set_output(OMW_GPIO_PIN19,LOW);
+        //读取0、1、2的电平状态
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN0) == LOW)
+        {
+            key_value |= KEY_S4;
+        }
+
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN1) == LOW)
+        {
+            key_value |= KEY_S8;
+        }
+        if (omw_gpio_read_input_data(OMW_GPIO_PIN2) == LOW)
+        {
+            key_value |= KEY_S12;
         }
     }
-
     return key_value;
 
     
 
-#else//TODO:未设置输入引脚的初始化
-    // 10、11、12、14设置为高电平
+#else//芯片的按键扫描
+
 
     omw_gpio_set_output(OMW_GPIO_PIN10, HIGH);
     omw_gpio_set_output(OMW_GPIO_PIN11, HIGH);
@@ -322,9 +248,8 @@ static uint32_t s_key_scan_get_bitmap_value(void)
         {
             key_value |= KEY_S12;
         }
-        return key_value;
     }
-
+    return key_value;
     //     if (omw_gpio_read_input_data(OMW_GPIO_PIN11) == LOW)
     // {
     //     key_value |= KEY_S15;
