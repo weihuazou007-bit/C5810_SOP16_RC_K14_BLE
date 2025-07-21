@@ -21,16 +21,16 @@
 #define ROLLING_CODE_ADDR3 0x1F803F16
 #define ROLLING_CODE_ADDR4 0x1F803F17
 
-#define RF_PKT_ID_HEADER1 0
-#define RF_PKT_ID_HEADER2 1
-#define RF_PKT_ID_ADDR3 2
-#define RF_PKT_ID_ADDR2 3
-#define RF_PKT_ID_ADDR1 4
-#define RF_PKT_ID_ADDR0 5
-#define RF_PKT_ID_CTRL_CH 6
-#define RF_PKT_ID_CMD 7
-#define RF_PKT_ID_KEY_SEQ 8
-#define RF_PKT_ID_CHKSUM 9
+#define RF_PKT_ID_HEADER1 0+13
+#define RF_PKT_ID_HEADER2 1+13
+#define RF_PKT_ID_ADDR3 2+13
+#define RF_PKT_ID_ADDR2 3+13
+#define RF_PKT_ID_ADDR1 4+13
+#define RF_PKT_ID_ADDR0 5+13
+#define RF_PKT_ID_CTRL_CH 6+13
+#define RF_PKT_ID_CMD 7+13
+#define RF_PKT_ID_KEY_SEQ 8+13
+#define RF_PKT_ID_CHKSUM 9+13
 
 #define G_APP_KEY_LONG_PRESS 150 //长按150*20ms=3s
 #define G_APP_KEY_SHORT_PRESS 2//短按2*20ms=40ms
@@ -93,14 +93,21 @@ enum
 //only for demo
 //重新定义数据协议格式
 //HEADER: 2 bytes
-uint8_t g_app_rf_pkt_buf[10];
+uint8_t g_app_rf_pkt_buf[]={
+    // BLE ADV HDR
+    0x42, 0x15,                         // ADV TYPE, RFU, TX/RX ADDR, LEN = 6(DEVICE ADDR) + PAYLOAD LEN
+    0x66, 0x55, 0x44, 0x33, 0x22, 0x11, // DEVICE ADDR
+    // PAYLOAD
+    0x02, 0x01, 0x06,                         // 长度，类型
+    0x0B, 0xAA, 0x78, 0x9F, 0x04, 0x43, 0x08,0x99, 0xAA ,0xBB,0xCC,0xDD,// 长度，类型，数据
+};
 uint8_t tx_ble_adv_data_buf[] = {
-    //BLE ADV HDR
-    0x42, 0x10,   //ADV TYPE, RFU, TX/RX ADDR, LEN = 6(DEVICE ADDR) + PAYLOAD LEN
-    0x20, 0x15, 0xEB, 0x82, 0x93, 0x34,  //DEVICE ADDR
-
-    //PAYLOAD
-    0x02, 0x01, 0x06, 0x06, 0xAA, 0x78, 0x9F, 0x04, 0x43, 0x08,
+    // BLE ADV HDR
+    0x42, 0x15,                         // ADV TYPE, RFU, TX/RX ADDR, LEN = 6(DEVICE ADDR) + PAYLOAD LEN
+    0x66, 0x55, 0x44, 0x33, 0x22, 0x11, // DEVICE ADDR
+    // PAYLOAD
+    0x02, 0x01, 0x06,                         // 长度，类型
+    0x0B, 0xAA, 0x78, 0x9F, 0x04, 0x43, 0x08,0x99, 0xAA ,0xBB,0xCC,0xDD,// 长度，类型，数据
 };
 //CRC: 1 byte
 uint8_t app_check_sum(uint8_t *buf, int len) // 获取校验和
@@ -428,7 +435,7 @@ void test_tx_packet(void)
     {
         g_app_seq_num++;
     }
-    g_app_rf_pkt_buf[RF_PKT_ID_CHKSUM] = app_check_sum(g_app_rf_pkt_buf, PAYLOAD_WIDTH - 1);
+    g_app_rf_pkt_buf[RF_PKT_ID_CHKSUM] = app_check_sum(g_app_rf_pkt_buf, sizeof(g_app_rf_pkt_buf) - 1);
 }
 
 int main(void)
@@ -574,12 +581,12 @@ int main(void)
                 // 组包函数
                 test_tx_packet();
                 printf("Packet Data: ");
-                for (int i = 0; i < 10; i++)
+                for (int i = 0; i < sizeof(g_app_rf_pkt_buf); i++)
                 {
                     printf("%02X ", g_app_rf_pkt_buf[i]); // 打印为两位十六进制
                 }
                 printf("\n");
-                omw_svc_2g4_tx_data((uint8_t *)g_app_rf_pkt_buf, PAYLOAD_WIDTH, 62, 38);
+                omw_svc_2g4_tx_data((uint8_t *)g_app_rf_pkt_buf, sizeof(g_app_rf_pkt_buf), 62, 38);
                 while (rf_2g4_mgr.status_WTR == 1)
                 {
                     __WFI();
