@@ -13,7 +13,7 @@
 
 // only for demo
 #define SLEEP_ELAPSE 0xFFFFFFFF // ms
-#define PAYLOAD_WIDTH 10        // 2 bytes header + 4 bytes rolling code + 2 bytes cmd + 1 bytes seq + 1 bytes crc
+#define PAYLOAD_WIDTH 11        // 2 bytes header + 4 bytes rolling code + 2 bytes cmd + 1 bytes seq + 1 bytes crc
 #define APP_PKT_HEADER1 0x55
 #define APP_PKT_HEADER2 0xAA
 #define ROLLING_CODE_ADDR1 0x1F803F14
@@ -29,8 +29,9 @@
 #define RF_PKT_ID_ADDR0 5+13
 #define RF_PKT_ID_CTRL_CH 6+13
 #define RF_PKT_ID_CMD 7+13
-#define RF_PKT_ID_KEY_SEQ 8+13
-#define RF_PKT_ID_CHKSUM 9+13
+#define RF_PKT_ID_CNT 8+13
+#define RF_PKT_ID_KEY_SEQ 9+13
+#define RF_PKT_ID_CHKSUM 10+13
 
 #define G_APP_KEY_LONG_PRESS 150 //长按150*20ms=3s
 #define G_APP_KEY_SHORT_PRESS 2//短按2*20ms=40ms
@@ -95,11 +96,11 @@ enum
 //HEADER: 2 bytes
 uint8_t g_app_rf_pkt_buf[]={
     // BLE ADV HDR
-    0x42, 0x15,                         // ADV TYPE, RFU, TX/RX ADDR, LEN = 6(DEVICE ADDR) + PAYLOAD LEN
+    0x42, 0x16,                         // ADV TYPE, RFU, TX/RX ADDR, LEN = 6(DEVICE ADDR) + PAYLOAD LEN
     0x66, 0x55, 0x44, 0x33, 0x22, 0x11, // DEVICE ADDR
     // PAYLOAD
     0x02, 0x01, 0x06,                         // 长度，类型
-    0x0B, 0xAA, 0x78, 0x9F, 0x04, 0x43, 0x08,0x99, 0xAA ,0xBB,0xCC,0xDD,// 长度，类型，数据
+    0x0C, 0xAA, 0x78, 0x9F, 0x04, 0x43, 0x08,0x99, 0xAA ,0xBB,0xCC,0xDD,0xEE// 长度，类型，数据
 };
 uint8_t tx_ble_adv_data_buf[] = {
     // BLE ADV HDR
@@ -107,7 +108,8 @@ uint8_t tx_ble_adv_data_buf[] = {
     0x66, 0x55, 0x44, 0x33, 0x22, 0x11, // DEVICE ADDR
     // PAYLOAD
     0x02, 0x01, 0x06,                         // 长度，类型
-    0x0B, 0xAA, 0x78, 0x9F, 0x04, 0x43, 0x08,0x99, 0xAA ,0xBB,0xCC,0xDD,// 长度，类型，数据
+    0x0C, 0xAA,                 // 长度，类型   
+    0x78, 0x9F, 0x04, 0x43, 0x08,0x99, 0xAA ,0xBB,0xCC,0xDD,0xEE// 第13位开始数据
 };
 //CRC: 1 byte
 uint8_t app_check_sum(uint8_t *buf, int len) // 获取校验和
@@ -242,10 +244,12 @@ void test_tx_packet(void)
         if (g_key_scan_value.pressed_cnt >= G_APP_KEY_LONG_PRESS) // 20ms*150=3s-对码键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_ALL_MATCH_ID;
+            g_app_seq_num++;
         }
-        else if (g_key_scan_value.pressed_cnt >= G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-开灯键值
+        else if (g_key_scan_value.pressed_cnt == G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-开灯键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_ALL_ON;
+            g_app_seq_num++;
         }
         group_temp = LED_CMD_GROUP_ALL;//总开的组号控制
         g_app_rf_pkt_buf[RF_PKT_ID_CTRL_CH] = group_temp;
@@ -254,10 +258,12 @@ void test_tx_packet(void)
         if (g_key_scan_value.pressed_cnt >= G_APP_KEY_LONG_PRESS) //  // 20ms*150=3s-清码键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_ALL_CLEAR_ID;
+            g_app_seq_num++;
         }
-        else if (g_key_scan_value.pressed_cnt >= G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-关灯键值
+        else if (g_key_scan_value.pressed_cnt == G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-关灯键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_ALL_OFF;
+            g_app_seq_num++;
         }
         group_temp = LED_CMD_GROUP_ALL;//总关的组号控制
         g_app_rf_pkt_buf[RF_PKT_ID_CTRL_CH] = group_temp;
@@ -266,10 +272,12 @@ void test_tx_packet(void)
         if (g_key_scan_value.pressed_cnt >= G_APP_KEY_LONG_PRESS) 
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_BRIGHT_UP_LONG;
+            g_app_seq_num++;
         }
-        else if (g_key_scan_value.pressed_cnt >= G_APP_KEY_SHORT_PRESS) 
+        else if (g_key_scan_value.pressed_cnt == G_APP_KEY_SHORT_PRESS) 
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_BRIGHT_UP_SHORT;
+            g_app_seq_num++;
         }
         g_app_rf_pkt_buf[RF_PKT_ID_CTRL_CH] = group_temp;
         break;
@@ -277,10 +285,12 @@ void test_tx_packet(void)
         if (g_key_scan_value.pressed_cnt >= G_APP_KEY_LONG_PRESS) 
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_COLOR_DOWN_LONG;
+            g_app_seq_num++;
         }
-        else if (g_key_scan_value.pressed_cnt >= G_APP_KEY_SHORT_PRESS) 
+        else if (g_key_scan_value.pressed_cnt == G_APP_KEY_SHORT_PRESS) 
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_COLOR_DOWN_SHORT;
+            g_app_seq_num++;
         }
         g_app_rf_pkt_buf[RF_PKT_ID_CTRL_CH] = group_temp;
         break;
@@ -288,10 +298,12 @@ void test_tx_packet(void)
         if (g_key_scan_value.pressed_cnt >= G_APP_KEY_LONG_PRESS) 
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_COLOR_UP_LONG;
+            g_app_seq_num++;
         }
-        else if (g_key_scan_value.pressed_cnt >= G_APP_KEY_SHORT_PRESS) 
+        else if (g_key_scan_value.pressed_cnt == G_APP_KEY_SHORT_PRESS) 
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_COLOR_UP_SHORT;
+            g_app_seq_num++;
         }
         g_app_rf_pkt_buf[RF_PKT_ID_CTRL_CH] = group_temp;
         break;
@@ -299,10 +311,12 @@ void test_tx_packet(void)
         if (g_key_scan_value.pressed_cnt >= G_APP_KEY_LONG_PRESS)
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_BRIGHT_DOWN_LONG;
+            g_app_seq_num++;
         }
-        else if (g_key_scan_value.pressed_cnt >= G_APP_KEY_SHORT_PRESS)
+        else if (g_key_scan_value.pressed_cnt == G_APP_KEY_SHORT_PRESS)
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_BRIGHT_DOWN_SHORT;
+            g_app_seq_num++;
         }
         g_app_rf_pkt_buf[RF_PKT_ID_CTRL_CH] = group_temp;
         break;
@@ -310,10 +324,12 @@ void test_tx_packet(void)
         if (g_key_scan_value.pressed_cnt >= G_APP_KEY_LONG_PRESS) //  // 20ms*150=3s-组1对码键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP1_MATCH_ID;
+            g_app_seq_num++;
         }
-        else if (g_key_scan_value.pressed_cnt >= G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组1开键值
+        else if (g_key_scan_value.pressed_cnt == G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组1开键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP1_ON;
+            g_app_seq_num++;
         }   
         group_temp = LED_CMD_GROUP_1;//组1开
         g_app_rf_pkt_buf[RF_PKT_ID_CTRL_CH] = group_temp;
@@ -322,10 +338,12 @@ void test_tx_packet(void)
         if (g_key_scan_value.pressed_cnt >= G_APP_KEY_LONG_PRESS) //  // 20ms*150=3s-组1清码键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP1_CLEAR_ID;
+            g_app_seq_num++;
         }
-        else if (g_key_scan_value.pressed_cnt >= G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组1关键值
+        else if (g_key_scan_value.pressed_cnt == G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组1关键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP1_OFF;
+            g_app_seq_num++;
         }
         group_temp = LED_CMD_GROUP_1;//组1关
         g_app_rf_pkt_buf[RF_PKT_ID_CTRL_CH] = group_temp;
@@ -334,10 +352,12 @@ void test_tx_packet(void)
         if (g_key_scan_value.pressed_cnt >= G_APP_KEY_LONG_PRESS) //  // 20ms*150=3s-组2对码键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP2_MATCH_ID;
+            g_app_seq_num++;
         }
-        else if (g_key_scan_value.pressed_cnt >= G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组2开键值
+        else if (g_key_scan_value.pressed_cnt == G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组2开键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP2_ON;
+            g_app_seq_num++;
         }   
         group_temp = LED_CMD_GROUP_2;//组2开
         g_app_rf_pkt_buf[RF_PKT_ID_CTRL_CH] = group_temp;
@@ -346,10 +366,12 @@ void test_tx_packet(void)
         if (g_key_scan_value.pressed_cnt >= G_APP_KEY_LONG_PRESS) //  // 20ms*150=3s-组2清码键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP2_CLEAR_ID;
+            g_app_seq_num++;
         }
-        else if (g_key_scan_value.pressed_cnt >= G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组2关键值
+        else if (g_key_scan_value.pressed_cnt == G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组2关键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP2_OFF;
+            g_app_seq_num++;
         }
         group_temp = LED_CMD_GROUP_2;//组2关
         g_app_rf_pkt_buf[RF_PKT_ID_CTRL_CH] = group_temp;
@@ -358,10 +380,12 @@ void test_tx_packet(void)
         if (g_key_scan_value.pressed_cnt >= G_APP_KEY_LONG_PRESS) //  // 20ms*150=3s-组3对码键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP3_MATCH_ID;
+            g_app_seq_num++;
         }
-        else if (g_key_scan_value.pressed_cnt >= G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组3开键值
+        else if (g_key_scan_value.pressed_cnt == G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组3开键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP3_ON;
+            g_app_seq_num++;
         }   
         group_temp = LED_CMD_GROUP_3;//组3开
         g_app_rf_pkt_buf[RF_PKT_ID_CTRL_CH] = group_temp;
@@ -370,10 +394,12 @@ void test_tx_packet(void)
         if (g_key_scan_value.pressed_cnt >= G_APP_KEY_LONG_PRESS) //  // 20ms*150=3s-组3清码键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP3_CLEAR_ID;
+            g_app_seq_num++;
         }
-        else if (g_key_scan_value.pressed_cnt >= G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组3关键值
+        else if (g_key_scan_value.pressed_cnt == G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组3关键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP3_OFF;
+            g_app_seq_num++;
         }
         group_temp = LED_CMD_GROUP_3;//组3关
         g_app_rf_pkt_buf[RF_PKT_ID_CTRL_CH] = group_temp;
@@ -382,10 +408,12 @@ void test_tx_packet(void)
         if (g_key_scan_value.pressed_cnt >= G_APP_KEY_LONG_PRESS) //  // 20ms*150=3s-组4对码键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP4_MATCH_ID;
+            g_app_seq_num++;
         }
-        else if (g_key_scan_value.pressed_cnt >= G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组4开键值
+        else if (g_key_scan_value.pressed_cnt == G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组4开键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP4_ON;
+            g_app_seq_num++;
         }   
         group_temp = LED_CMD_GROUP_4;//组4开
         g_app_rf_pkt_buf[RF_PKT_ID_CTRL_CH] = group_temp;
@@ -394,10 +422,12 @@ void test_tx_packet(void)
         if (g_key_scan_value.pressed_cnt >= G_APP_KEY_LONG_PRESS) //  // 20ms*150=3s-组4清码键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP4_CLEAR_ID;
+            g_app_seq_num++;
         }
-        else if (g_key_scan_value.pressed_cnt >= G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组4关键值
+        else if (g_key_scan_value.pressed_cnt == G_APP_KEY_SHORT_PRESS) // 20ms*2=40ms-组4关键值
         {
             g_app_rf_pkt_buf[RF_PKT_ID_CMD] = LED_CMD_GROUP4_OFF;
+            g_app_seq_num++;
         }
         group_temp = LED_CMD_GROUP_4;//组4关    
         g_app_rf_pkt_buf[RF_PKT_ID_CTRL_CH] = group_temp;
@@ -406,35 +436,9 @@ void test_tx_packet(void)
     default:
         break;
     }
-    g_app_rf_pkt_buf[RF_PKT_ID_KEY_SEQ] = g_app_seq_num; // 按键序列
-    if (g_key_scan_value.value == KEY_S1  ||
-        g_key_scan_value.value == KEY_S2  ||
-        g_key_scan_value.value == KEY_S7  ||
-        g_key_scan_value.value == KEY_S8  ||
-        g_key_scan_value.value == KEY_S9  ||
-        g_key_scan_value.value == KEY_S10 ||
-        g_key_scan_value.value == KEY_S11 ||
-        g_key_scan_value.value == KEY_S12 ||
-        g_key_scan_value.value == KEY_S13 ||
-        g_key_scan_value.value == KEY_S14) // 按键1、2、7、8、9、10、11、12、13、14，包序列不加
-    {
-        //NOT add seq num
-    }
-    else if ((g_key_scan_value.value == KEY_S3) ||(g_key_scan_value.value == KEY_S4)||(g_key_scan_value.value == KEY_S5)||(g_key_scan_value.value == KEY_S6))
-    {
-       if (g_key_scan_value.change_flg == 0 && g_key_scan_value.pressed_cnt == G_APP_KEY_SHORT_PRESS)
-       {
-        g_app_seq_num++;
-       }
-       else if (g_key_scan_value.change_flg == 0 && g_key_scan_value.pressed_cnt > G_APP_KEY_SHORT_PRESS)
-       {
-        g_app_seq_num++;
-       }
-    }
-    else
-    {
-        g_app_seq_num++;
-    }
+    g_app_rf_pkt_buf[RF_PKT_ID_CNT] = g_key_scan_value.pressed_cnt; // 按键按下次数
+    g_app_rf_pkt_buf[RF_PKT_ID_KEY_SEQ] = g_app_seq_num; // 按键序列号
+    //计算校验和
     g_app_rf_pkt_buf[RF_PKT_ID_CHKSUM] = app_check_sum(g_app_rf_pkt_buf, sizeof(g_app_rf_pkt_buf) - 1);
 }
 
@@ -470,7 +474,7 @@ int main(void)
 
     omw_svc_2g4_init(&tmp_rf_cfg);
 
-    omw_rf_set_tx_power(0);   // 0 dbm, int: -25 ~ 12
+    omw_rf_set_tx_power(8);   // 0 dbm, int: -25 ~ 12
 
     RF_2G4_PrepareStart();
     RF_2G4_UpdateDesc_TxPkt();
@@ -569,7 +573,7 @@ int main(void)
             Key_status = 0;
             // omw_gpio_set_output(OMW_GPIO_PIN19, TOGGLE);//test
             key_scan();
-            if (key_is_pressed() == 1)
+            if (key_is_pressed())
             {
 #if DEVELOPMENT_BOARDS_ENABLE // 开发板亮灯（负逻辑）
                 omw_gpio_set_output(OMW_GPIO_PIN17, LOW);

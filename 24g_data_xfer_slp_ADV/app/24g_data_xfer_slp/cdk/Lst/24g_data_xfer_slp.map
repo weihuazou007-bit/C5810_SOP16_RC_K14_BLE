@@ -10,7 +10,7 @@ ELF Header:
   Version:                           0x1
   Entry point address:               0x1f800000
   Start of program headers:          52 (bytes into file)
-  Start of section headers:          230464 (bytes into file)
+  Start of section headers:          230784 (bytes into file)
   Flags:                             0x9, RVC, RVE, soft-float ABI
   Size of this header:               52 (bytes)
   Size of program headers:           32 (bytes)
@@ -22,31 +22,31 @@ ELF Header:
 Section Headers:
   [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
   [ 0]                   NULL            00000000 000000 000000 00      0   0  0
-  [ 1] .text             PROGBITS        1f800000 001000 0025de 00  AX  0   0  4
-  [ 2] .copy.table       PROGBITS        1f8025de 0035de 00000e 00  WA  0   0  1
-  [ 3] .zero.table       PROGBITS        1f8025ec 0035ec 000008 00  WA  0   0  1
+  [ 1] .text             PROGBITS        1f800000 001000 002696 00  AX  0   0  4
+  [ 2] .copy.table       PROGBITS        1f802696 003696 00000e 00  WA  0   0  1
+  [ 3] .zero.table       PROGBITS        1f8026a4 0036a4 000008 00  WA  0   0  1
   [ 4] .data             PROGBITS        20000000 004000 000eb8 00 WAX  0   0 64
   [ 5] .bss              NOBITS          20000eb8 004eb8 00017c 00  WA  0   0  4
   [ 6] .heap             PROGBITS        20001034 004eb8 000004 00   W  0   0  1
   [ 7] .stack            PROGBITS        20003d00 004ebc 000300 00   W  0   0  1
-  [ 8] .debug_info       PROGBITS        00000000 0051bc 017c5c 00      0   0  1
-  [ 9] .debug_abbrev     PROGBITS        00000000 01ce18 002edf 00      0   0  1
-  [10] .debug_loclists   PROGBITS        00000000 01fcf7 00109c 00      0   0  1
-  [11] .debug_aranges    PROGBITS        00000000 020d93 000698 00      0   0  1
-  [12] .debug_rnglists   PROGBITS        00000000 02142b 0002e8 00      0   0  1
-  [13] .debug_line       PROGBITS        00000000 021713 0088e7 00      0   0  1
-  [14] .debug_str        PROGBITS        00000000 029ffa 008458 01  MS  0   0  1
-  [15] .debug_line_str   PROGBITS        00000000 032452 0005a8 01  MS  0   0  1
-  [16] .comment          PROGBITS        00000000 0329fa 000093 01  MS  0   0  1
-  [17] .riscv.attributes RISCV_ATTRIBUTE 00000000 032a8d 000061 00      0   0  1
-  [18] .debug_frame      PROGBITS        00000000 032af0 000fb4 00      0   0  4
-  [19] .stab             PROGBITS        00000000 033aa4 000168 0c     20   0  4
-  [20] .stabstr          STRTAB          00000000 033c0c 000078 00      0   0  1
-  [21] .debug_loc        PROGBITS        00000000 033c84 001e06 00      0   0  1
-  [22] .debug_ranges     PROGBITS        00000000 035a8a 000480 00      0   0  1
-  [23] .symtab           SYMTAB          00000000 035f0c 001300 10     24 100  4
-  [24] .strtab           STRTAB          00000000 03720c 001122 00      0   0  1
-  [25] .shstrtab         STRTAB          00000000 03832e 000111 00      0   0  1
+  [ 8] .debug_info       PROGBITS        00000000 0051bc 017c59 00      0   0  1
+  [ 9] .debug_abbrev     PROGBITS        00000000 01ce15 002edf 00      0   0  1
+  [10] .debug_loclists   PROGBITS        00000000 01fcf4 00109c 00      0   0  1
+  [11] .debug_aranges    PROGBITS        00000000 020d90 000698 00      0   0  1
+  [12] .debug_rnglists   PROGBITS        00000000 021428 0002e8 00      0   0  1
+  [13] .debug_line       PROGBITS        00000000 021710 008a2a 00      0   0  1
+  [14] .debug_str        PROGBITS        00000000 02a13a 008458 01  MS  0   0  1
+  [15] .debug_line_str   PROGBITS        00000000 032592 0005a8 01  MS  0   0  1
+  [16] .comment          PROGBITS        00000000 032b3a 000093 01  MS  0   0  1
+  [17] .riscv.attributes RISCV_ATTRIBUTE 00000000 032bcd 000061 00      0   0  1
+  [18] .debug_frame      PROGBITS        00000000 032c30 000fb4 00      0   0  4
+  [19] .stab             PROGBITS        00000000 033be4 000168 0c     20   0  4
+  [20] .stabstr          STRTAB          00000000 033d4c 000078 00      0   0  1
+  [21] .debug_loc        PROGBITS        00000000 033dc4 001e06 00      0   0  1
+  [22] .debug_ranges     PROGBITS        00000000 035bca 000480 00      0   0  1
+  [23] .symtab           SYMTAB          00000000 03604c 001300 10     24 100  4
+  [24] .strtab           STRTAB          00000000 03734c 001122 00      0   0  1
+  [25] .shstrtab         STRTAB          00000000 03846e 000111 00      0   0  1
 Key to Flags:
   W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
   L (link order), O (extra OS processing required), G (group), T (TLS),
@@ -55,9 +55,9 @@ Key to Flags:
 
 Program Headers:
   Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-  RISCV_ATTRIBUT 0x032a8d 0x00000000 0x00000000 0x00061 0x00000 R   0x1
-  LOAD           0x001000 0x1f800000 0x1f800000 0x025f4 0x025f4 RWE 0x1000
-  LOAD           0x004000 0x20000000 0x1f8025f4 0x00eb8 0x00eb8 RWE 0x1000
+  RISCV_ATTRIBUT 0x032bcd 0x00000000 0x00000000 0x00061 0x00000 R   0x1
+  LOAD           0x001000 0x1f800000 0x1f800000 0x026ac 0x026ac RWE 0x1000
+  LOAD           0x004000 0x20000000 0x1f8026ac 0x00eb8 0x00eb8 RWE 0x1000
   LOAD           0x000eb8 0x20000eb8 0x20000eb8 0x00000 0x0017c RW  0x1000
   GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0x10
 
@@ -96,7 +96,7 @@ Discarded input sections
  .ram_code_section
                 0x00000000       0xa0 Obj/24g_data_xfer_slp_main.o
  .data.tx_ble_adv_data_buf
-                0x00000000       0x17 Obj/24g_data_xfer_slp_main.o
+                0x00000000       0x18 Obj/24g_data_xfer_slp_main.o
  .bss.R_LED_TIME
                 0x00000000        0x1 Obj/24g_data_xfer_slp_main.o
  .bss.Key_success_FLG
@@ -472,7 +472,7 @@ END GROUP
                 0x00000300                        __STACK_SIZE = 0x300
                 0x00000000                        __HEAP_SIZE = 0x0
 
-.text           0x1f800000     0x25de
+.text           0x1f800000     0x2696
  *crt0*.o(.text .text.*)
  .text.init     0x1f800000       0x4e Obj/t1001_crt0.o
                 0x1f800000                reset_handler
@@ -484,202 +484,201 @@ END GROUP
                 0x1f800076       0x5a Obj/24g_data_xfer_slp_main.o
                 0x1f800076                app_tx_packet_fixed_frames
  .text.test_tx_packet
-                0x1f8000d0      0x502 Obj/24g_data_xfer_slp_main.o
+                0x1f8000d0      0x5c0 Obj/24g_data_xfer_slp_main.o
                 0x1f8000d0                test_tx_packet
- .text.main     0x1f8005d2      0x146 Obj/24g_data_xfer_slp_main.o
-                0x1f8005d2                main
+ .text.main     0x1f800690      0x142 Obj/24g_data_xfer_slp_main.o
+                0x1f800690                main
  .text.omw_uart_send
-                0x1f800718       0x1e Obj/drv_omw_uart.o
-                0x1f800718                omw_uart_send
+                0x1f8007d2       0x1e Obj/drv_omw_uart.o
+                0x1f8007d2                omw_uart_send
  .text.omw_gpio_set_func
-                0x1f800736       0x2c Obj/drv_omw_gpio.o
-                0x1f800736                omw_gpio_set_func
+                0x1f8007f0       0x2c Obj/drv_omw_gpio.o
+                0x1f8007f0                omw_gpio_set_func
  .text.omw_gpio_init
-                0x1f800762       0x10 Obj/drv_omw_gpio.o
-                0x1f800762                omw_gpio_init
+                0x1f80081c       0x10 Obj/drv_omw_gpio.o
+                0x1f80081c                omw_gpio_init
  .text.omw_gpio_read_input_data
-                0x1f800772       0x14 Obj/drv_omw_gpio.o
-                0x1f800772                omw_gpio_read_input_data
+                0x1f80082c       0x14 Obj/drv_omw_gpio.o
+                0x1f80082c                omw_gpio_read_input_data
  .text.omw_gpio_set_output_en
-                0x1f800786       0x2a Obj/drv_omw_gpio.o
-                0x1f800786                omw_gpio_set_output_en
+                0x1f800840       0x2a Obj/drv_omw_gpio.o
+                0x1f800840                omw_gpio_set_output_en
  .text.omw_gpio_set_output
-                0x1f8007b0       0x48 Obj/drv_omw_gpio.o
-                0x1f8007b0                omw_gpio_set_output
+                0x1f80086a       0x48 Obj/drv_omw_gpio.o
+                0x1f80086a                omw_gpio_set_output
  .text.omw_timer_struct_init
-                0x1f8007f8       0x20 Obj/drv_omw_timer.o
-                0x1f8007f8                omw_timer_struct_init
+                0x1f8008b2       0x20 Obj/drv_omw_timer.o
+                0x1f8008b2                omw_timer_struct_init
  .text.omw_timer_en
-                0x1f800818       0x34 Obj/drv_omw_timer.o
-                0x1f800818                omw_timer_en
+                0x1f8008d2       0x34 Obj/drv_omw_timer.o
+                0x1f8008d2                omw_timer_en
  .text.omw_timer_init
-                0x1f80084c       0xda Obj/drv_omw_timer.o
-                0x1f80084c                omw_timer_init
+                0x1f800906       0xda Obj/drv_omw_timer.o
+                0x1f800906                omw_timer_init
  .text.omw_timer_it_en
-                0x1f800926       0x34 Obj/drv_omw_timer.o
-                0x1f800926                omw_timer_it_en
+                0x1f8009e0       0x34 Obj/drv_omw_timer.o
+                0x1f8009e0                omw_timer_it_en
  .text.omw_timer_it_clr
-                0x1f80095a        0xa Obj/drv_omw_timer.o
-                0x1f80095a                omw_timer_it_clr
+                0x1f800a14        0xa Obj/drv_omw_timer.o
+                0x1f800a14                omw_timer_it_clr
  .text.print_string_to_buf
-                0x1f800964       0x36 Obj/misc_omw_dbg.o
+                0x1f800a1e       0x36 Obj/misc_omw_dbg.o
  .text.omw_dbg_print_string_raw
-                0x1f80099a      0x2c6 Obj/misc_omw_dbg.o
-                0x1f80099a                omw_dbg_print_string_raw
- .text.strlen   0x1f800c60       0x14 Obj/misc_omw_dbg.o
-                0x1f800c60                strlen
- .text.putchar  0x1f800c74       0x1c Obj/misc_omw_dbg.o
-                0x1f800c74                putchar
- .text.puts     0x1f800c90       0x2e Obj/misc_omw_dbg.o
-                0x1f800c90                puts
- .text.printf   0x1f800cbe       0x1c Obj/misc_omw_dbg.o
-                0x1f800cbe                printf
+                0x1f800a54      0x2c6 Obj/misc_omw_dbg.o
+                0x1f800a54                omw_dbg_print_string_raw
+ .text.strlen   0x1f800d1a       0x14 Obj/misc_omw_dbg.o
+                0x1f800d1a                strlen
+ .text.putchar  0x1f800d2e       0x1c Obj/misc_omw_dbg.o
+                0x1f800d2e                putchar
+ .text.puts     0x1f800d4a       0x2e Obj/misc_omw_dbg.o
+                0x1f800d4a                puts
+ .text.printf   0x1f800d78       0x1c Obj/misc_omw_dbg.o
+                0x1f800d78                printf
  .text.hc_gpio_init
-                0x1f800cda       0x46 Obj/misc_Inital.o
-                0x1f800cda                hc_gpio_init
+                0x1f800d94       0x46 Obj/misc_Inital.o
+                0x1f800d94                hc_gpio_init
  .text.hc_irq_init
-                0x1f800d20       0x42 Obj/misc_Inital.o
-                0x1f800d20                hc_irq_init
+                0x1f800dda       0x42 Obj/misc_Inital.o
+                0x1f800dda                hc_irq_init
  .text.hc_Timer_init
-                0x1f800d62       0x56 Obj/misc_Inital.o
-                0x1f800d62                hc_Timer_init
+                0x1f800e1c       0x56 Obj/misc_Inital.o
+                0x1f800e1c                hc_Timer_init
  .text.key_scan
-                0x1f800db8      0x1a2 Obj/drv_key_scan.o
-                0x1f800db8                key_scan
+                0x1f800e72      0x1a2 Obj/drv_key_scan.o
+                0x1f800e72                key_scan
  .text.key_is_pressed
-                0x1f800f5a       0x14 Obj/drv_key_scan.o
-                0x1f800f5a                key_is_pressed
+                0x1f801014       0x14 Obj/drv_key_scan.o
+                0x1f801014                key_is_pressed
  .text.ram_init
-                0x1f800f6e       0x8a Obj/t1001_system.o
-                0x1f800f6e                ram_init
+                0x1f801028       0x8a Obj/t1001_system.o
+                0x1f801028                ram_init
  .text.SystemInit
-                0x1f800ff8       0x66 Obj/t1001_system.o
-                0x1f800ff8                SystemInit
+                0x1f8010b2       0x66 Obj/t1001_system.o
+                0x1f8010b2                SystemInit
  .text.TIMER0_Handler
-                0x1f80105e       0x8a Obj/t1001_t1001_it_2g4.o
-                0x1f80105e                TIMER0_Handler
+                0x1f801118       0x8a Obj/t1001_t1001_it_2g4.o
+                0x1f801118                TIMER0_Handler
  .text.omw_sleep_clr_wkup_rec
-                0x1f8010e8       0x34 Obj/t1001_t1001_sleep_2g4.o
-                0x1f8010e8                omw_sleep_clr_wkup_rec
+                0x1f8011a2       0x34 Obj/t1001_t1001_sleep_2g4.o
+                0x1f8011a2                omw_sleep_clr_wkup_rec
  .text.Default_Handler
-                0x1f80111c        0x6 Obj/t1001_startup.o
-                0x1f80111c                SPIM1_Handler
-                0x1f80111c                CLKCAL_Handler
-                0x1f80111c                GPIO_Handler
-                0x1f80111c                I2C0_Handler
-                0x1f80111c                TIMER4_Handler
-                0x1f80111c                SysTick_Handler
-                0x1f80111c                QDEC_Handler
-                0x1f80111c                TIMER2_Handler
-                0x1f80111c                TIMER1_Handler
-                0x1f80111c                Interrupt5_Handler
-                0x1f80111c                RTC_Handler
-                0x1f80111c                TIMER5_Handler
-                0x1f80111c                TIMER6_Handler
-                0x1f80111c                TIMER7_Handler
-                0x1f80111c                TIMER3_Handler
-                0x1f80111c                SPIM0_Handler
-                0x1f80111c                WDT_Handler
-                0x1f80111c                SPIS0_Handler
-                0x1f80111c                CAPTURE_Handler
-                0x1f80111c                UART1_Handler
-                0x1f80111c                Interrupt7_Handler
-                0x1f80111c                USB_Handler
-                0x1f80111c                Interrupt4_Handler
-                0x1f80111c                Default_Handler
-                0x1f80111c                Interrupt23_Handler
-                0x1f80111c                ExtIrq_Handler
-                0x1f80111c                Interrupt6_Handler
-                0x1f80111c                SDMA_Handler
-                0x1f80111c                SoftIrq_Handler
-                0x1f80111c                Interrupt13_Handler
-                0x1f80111c                UART0_Handler
-                0x1f80111c                Interrupt1_Handler
-                0x1f80111c                RADIO_TICK_Handler
-                0x1f80111c                AES_Handler
+                0x1f8011d6        0x6 Obj/t1001_startup.o
+                0x1f8011d6                SPIM1_Handler
+                0x1f8011d6                CLKCAL_Handler
+                0x1f8011d6                GPIO_Handler
+                0x1f8011d6                I2C0_Handler
+                0x1f8011d6                TIMER4_Handler
+                0x1f8011d6                SysTick_Handler
+                0x1f8011d6                QDEC_Handler
+                0x1f8011d6                TIMER2_Handler
+                0x1f8011d6                TIMER1_Handler
+                0x1f8011d6                Interrupt5_Handler
+                0x1f8011d6                RTC_Handler
+                0x1f8011d6                TIMER5_Handler
+                0x1f8011d6                TIMER6_Handler
+                0x1f8011d6                TIMER7_Handler
+                0x1f8011d6                TIMER3_Handler
+                0x1f8011d6                SPIM0_Handler
+                0x1f8011d6                WDT_Handler
+                0x1f8011d6                SPIS0_Handler
+                0x1f8011d6                CAPTURE_Handler
+                0x1f8011d6                UART1_Handler
+                0x1f8011d6                Interrupt7_Handler
+                0x1f8011d6                USB_Handler
+                0x1f8011d6                Interrupt4_Handler
+                0x1f8011d6                Default_Handler
+                0x1f8011d6                Interrupt23_Handler
+                0x1f8011d6                ExtIrq_Handler
+                0x1f8011d6                Interrupt6_Handler
+                0x1f8011d6                SDMA_Handler
+                0x1f8011d6                SoftIrq_Handler
+                0x1f8011d6                Interrupt13_Handler
+                0x1f8011d6                UART0_Handler
+                0x1f8011d6                Interrupt1_Handler
+                0x1f8011d6                RADIO_TICK_Handler
+                0x1f8011d6                AES_Handler
  .text.clic_init
-                0x1f801122       0x38 Obj/t1001_startup.o
-                0x1f801122                clic_init
+                0x1f8011dc       0x38 Obj/t1001_startup.o
+                0x1f8011dc                clic_init
  .text.sys_entry
-                0x1f80115a       0x18 Obj/t1001_startup.o
-                0x1f80115a                sys_entry
+                0x1f801214       0x18 Obj/t1001_startup.o
+                0x1f801214                sys_entry
  .text.RF_2G4_DescInit_Mode
-                0x1f801172      0x110 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
-                0x1f801172                RF_2G4_DescInit_Mode
+                0x1f80122c      0x110 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+                0x1f80122c                RF_2G4_DescInit_Mode
  .text.RF_2G4_PrepareStart
-                0x1f801282      0x15a ..\lib2g4_slp.a(t1001_t1001_2g4.o)
-                0x1f801282                RF_2G4_PrepareStart
+                0x1f80133c      0x15a ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+                0x1f80133c                RF_2G4_PrepareStart
  .text.RF_2G4_UpdateDesc_TxCommon
-                0x1f8013dc       0x42 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
-                0x1f8013dc                RF_2G4_UpdateDesc_TxCommon
+                0x1f801496       0x42 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+                0x1f801496                RF_2G4_UpdateDesc_TxCommon
  .text.RF_2G4_UpdateDesc_TxPkt
-                0x1f80141e       0x9e ..\lib2g4_slp.a(t1001_t1001_2g4.o)
-                0x1f80141e                RF_2G4_UpdateDesc_TxPkt
+                0x1f8014d8       0x9e ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+                0x1f8014d8                RF_2G4_UpdateDesc_TxPkt
  .text.RF_2G4_UpdateDesc_RxCommon
-                0x1f8014bc       0x1e ..\lib2g4_slp.a(t1001_t1001_2g4.o)
-                0x1f8014bc                RF_2G4_UpdateDesc_RxCommon
+                0x1f801576       0x1e ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+                0x1f801576                RF_2G4_UpdateDesc_RxCommon
  .text.RF_2G4_UpdateDesc_RxPkt
-                0x1f8014da       0x98 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
-                0x1f8014da                RF_2G4_UpdateDesc_RxPkt
+                0x1f801594       0x98 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+                0x1f801594                RF_2G4_UpdateDesc_RxPkt
  .text.omw_svc_24g_rx_end
-                0x1f801572        0x2 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
-                0x1f801572                omw_svc_24g_rx_end
+                0x1f80162c        0x2 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+                0x1f80162c                omw_svc_24g_rx_end
  .text.omw_svc_24g_tx_end
-                0x1f801574        0x2 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
-                0x1f801574                omw_svc_24g_tx_end
+                0x1f80162e        0x2 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+                0x1f80162e                omw_svc_24g_tx_end
  .text.omw_svc_24g_sync_end
-                0x1f801576        0x2 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
-                0x1f801576                omw_svc_24g_sync_end
+                0x1f801630        0x2 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+                0x1f801630                omw_svc_24g_sync_end
  .text.omw_svc_2g4_init
-                0x1f801578       0x66 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
-                0x1f801578                omw_svc_2g4_init
+                0x1f801632       0x66 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+                0x1f801632                omw_svc_2g4_init
  .text.omw_rf_set_tx_power
-                0x1f8015de        0xc ..\lib2g4_slp.a(t1001_t1001_2g4.o)
-                0x1f8015de                omw_rf_set_tx_power
+                0x1f801698        0xc ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+                0x1f801698                omw_rf_set_tx_power
  .text.omw_rf_init
-                0x1f8015ea       0xd4 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x1f8015ea                omw_rf_init
+                0x1f8016a4       0xd4 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x1f8016a4                omw_rf_init
  .text.RF_OnChip_KVCO_CAL_Trig
-                0x1f8016be       0x2c ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x1f801778       0x2c ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
  .text.RF_BT_update_rfpll_off_bit1_val
-                0x1f8016ea       0x20 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
-                0x1f8016ea                RF_BT_update_rfpll_off_bit1_val
+                0x1f8017a4       0x20 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x1f8017a4                RF_BT_update_rfpll_off_bit1_val
  .text.omw_rf_set_tx_pwr_lvl
-                0x1f80170a      0x106 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
-                0x1f80170a                omw_rf_set_tx_pwr_lvl
+                0x1f8017c4      0x106 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x1f8017c4                omw_rf_set_tx_pwr_lvl
  .text.PMU_OnChip_Init
-                0x1f801810       0x40 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
-                0x1f801810                PMU_OnChip_Init
+                0x1f8018ca       0x40 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x1f8018ca                PMU_OnChip_Init
  .text.Radio_OnChip_Set_Freq_Sw
-                0x1f801850       0x2c ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
-                0x1f801850                Radio_OnChip_Set_Freq_Sw
+                0x1f80190a       0x2c ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x1f80190a                Radio_OnChip_Set_Freq_Sw
  .text.RF_OnChip_Init
-                0x1f80187c      0x382 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
-                0x1f80187c                RF_OnChip_Init
+                0x1f801936      0x382 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x1f801936                RF_OnChip_Init
  .text.start_adc_cap
-                0x1f801bfe       0x7a ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
-                0x1f801bfe                start_adc_cap
+                0x1f801cb8       0x7a ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
+                0x1f801cb8                start_adc_cap
  .text.get_dc_info_iq
-                0x1f801c78       0xfa ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
-                0x1f801c78                get_dc_info_iq
+                0x1f801d32       0xfa ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
+                0x1f801d32                get_dc_info_iq
  .text.rf_dcoc_calib_iq_bq
-                0x1f801d72      0x10e ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
-                0x1f801d72                rf_dcoc_calib_iq_bq
+                0x1f801e2c      0x10e ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
+                0x1f801e2c                rf_dcoc_calib_iq_bq
  .text.rf_dcoc_calib
-                0x1f801e80       0xcc ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
-                0x1f801e80                rf_dcoc_calib
+                0x1f801f3a       0xcc ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
+                0x1f801f3a                rf_dcoc_calib
  .text.omw_clkcal_poll_corner
-                0x1f801f4c       0xb8 ..\lib2g4_slp.a(t1001_t1002_otp_cfg.o)
-                0x1f801f4c                omw_clkcal_poll_corner
+                0x1f802006       0xb8 ..\lib2g4_slp.a(t1001_t1002_otp_cfg.o)
+                0x1f802006                omw_clkcal_poll_corner
  .text.otp_per_chip_calib
-                0x1f802004      0x2fa ..\lib2g4_slp.a(t1001_t1002_otp_cfg.o)
-                0x1f802004                otp_per_chip_calib
- *fill*         0x1f8022fe        0x2 
- .text          0x1f802300       0x16 d:/HolyChip_IDE/cdk-windows-V2.24.5-20250108-1536/CDKRepo/Toolchain/XTGccElfNewlib/V3.0.1/R/bin/../lib/gcc/riscv64-unknown-elf/14.1.1/../../../../riscv64-unknown-elf/lib/rv32emc/ilp32e\libc_nano.a(lib_a-memcpy-asm.o)
-                0x1f802300                memcpy
- *fill*         0x1f802316        0x2 
- .text          0x1f802318       0x12 d:/HolyChip_IDE/cdk-windows-V2.24.5-20250108-1536/CDKRepo/Toolchain/XTGccElfNewlib/V3.0.1/R/bin/../lib/gcc/riscv64-unknown-elf/14.1.1/../../../../riscv64-unknown-elf/lib/rv32emc/ilp32e\libc_nano.a(lib_a-memset.o)
-                0x1f802318                memset
+                0x1f8020be      0x2fa ..\lib2g4_slp.a(t1001_t1002_otp_cfg.o)
+                0x1f8020be                otp_per_chip_calib
+ .text          0x1f8023b8       0x16 d:/HolyChip_IDE/cdk-windows-V2.24.5-20250108-1536/CDKRepo/Toolchain/XTGccElfNewlib/V3.0.1/R/bin/../lib/gcc/riscv64-unknown-elf/14.1.1/../../../../riscv64-unknown-elf/lib/rv32emc/ilp32e\libc_nano.a(lib_a-memcpy-asm.o)
+                0x1f8023b8                memcpy
+ *fill*         0x1f8023ce        0x2 
+ .text          0x1f8023d0       0x12 d:/HolyChip_IDE/cdk-windows-V2.24.5-20250108-1536/CDKRepo/Toolchain/XTGccElfNewlib/V3.0.1/R/bin/../lib/gcc/riscv64-unknown-elf/14.1.1/../../../../riscv64-unknown-elf/lib/rv32emc/ilp32e\libc_nano.a(lib_a-memset.o)
+                0x1f8023d0                memset
  *(.init)
  *(.fini)
  *crtbegin.o(.ctors)
@@ -693,55 +692,55 @@ END GROUP
  *(SORT_BY_NAME(.dtors.*))
  *(.dtors)
  *(.rodata*)
- *fill*         0x1f80232a        0x2 
+ *fill*         0x1f8023e2        0x2 
  .rodata.test_tx_packet
-                0x1f80232c       0x84 Obj/24g_data_xfer_slp_main.o
+                0x1f8023e4       0x84 Obj/24g_data_xfer_slp_main.o
  .rodata.main.str1.4
-                0x1f8023b0       0x72 Obj/24g_data_xfer_slp_main.o
+                0x1f802468       0x72 Obj/24g_data_xfer_slp_main.o
                                  0x3e (size before relaxing)
  .rodata.omw_dbg_print_string_raw.str1.4
-                0x1f802422       0x32 Obj/misc_omw_dbg.o
- *fill*         0x1f802422        0x2 
+                0x1f8024da       0x32 Obj/misc_omw_dbg.o
+ *fill*         0x1f8024da        0x2 
  .rodata.omw_dbg_print_string_raw
-                0x1f802424      0x158 Obj/misc_omw_dbg.o
+                0x1f8024dc      0x158 Obj/misc_omw_dbg.o
  .rodata.puts.str1.4
-                0x1f80257c        0x2 Obj/misc_omw_dbg.o
+                0x1f802634        0x2 Obj/misc_omw_dbg.o
  .rodata.freq_ratios
-                0x1f80257c        0xb ..\lib2g4_slp.a(t1001_t1001_2g4.o)
- *fill*         0x1f802587        0x1 
+                0x1f802634        0xb ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+ *fill*         0x1f80263f        0x1 
  .rodata.rf_pwr_lvl_map_0
-                0x1f802588       0x4c ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x1f802640       0x4c ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
  .rodata.rf_pwr_lvl_map_1
-                0x1f8025d4        0xa ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x1f80268c        0xa ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
  *(.eh_frame*)
-                0x1f8025de                        __exidx_end = .
+                0x1f802696                        __exidx_end = .
 
-.rela.dyn       0x1f8025e0        0x0
+.rela.dyn       0x1f802698        0x0
  .rela.text.ram_init
-                0x1f8025e0        0x0 Obj/24g_data_xfer_slp_main.o
+                0x1f802698        0x0 Obj/24g_data_xfer_slp_main.o
  .rela.text.init
-                0x1f8025e0        0x0 Obj/24g_data_xfer_slp_main.o
+                0x1f802698        0x0 Obj/24g_data_xfer_slp_main.o
  .rela.data.__VECTOR_TABLE
-                0x1f8025e0        0x0 Obj/24g_data_xfer_slp_main.o
+                0x1f802698        0x0 Obj/24g_data_xfer_slp_main.o
 
-.copy.table     0x1f8025de        0xe
-                0x1f8025e0                        . = ALIGN (0x4)
- *fill*         0x1f8025de        0x2 
-                0x1f8025e0                        __copy_table_start__ = .
-                0x1f8025e0        0x4 LONG 0x1f8025f4 __etext
-                0x1f8025e4        0x4 LONG 0x20000000 __data_start__
-                0x1f8025e8        0x4 LONG 0x3ae ((__data_end__ - __data_start__) / 0x4)
-                0x1f8025ec                        __copy_table_end__ = .
+.copy.table     0x1f802696        0xe
+                0x1f802698                        . = ALIGN (0x4)
+ *fill*         0x1f802696        0x2 
+                0x1f802698                        __copy_table_start__ = .
+                0x1f802698        0x4 LONG 0x1f8026ac __etext
+                0x1f80269c        0x4 LONG 0x20000000 __data_start__
+                0x1f8026a0        0x4 LONG 0x3ae ((__data_end__ - __data_start__) / 0x4)
+                0x1f8026a4                        __copy_table_end__ = .
 
-.zero.table     0x1f8025ec        0x8
-                0x1f8025ec                        . = ALIGN (0x4)
-                0x1f8025ec                        __zero_table_start__ = .
-                0x1f8025ec        0x4 LONG 0x20000eb8 __bss_start__
-                0x1f8025f0        0x4 LONG 0x5f ((__bss_end__ - __bss_start__) / 0x4)
-                0x1f8025f4                        __zero_table_end__ = .
-                0x1f8025f4                        __etext = ALIGN (0x4)
+.zero.table     0x1f8026a4        0x8
+                0x1f8026a4                        . = ALIGN (0x4)
+                0x1f8026a4                        __zero_table_start__ = .
+                0x1f8026a4        0x4 LONG 0x20000eb8 __bss_start__
+                0x1f8026a8        0x4 LONG 0x5f ((__bss_end__ - __bss_start__) / 0x4)
+                0x1f8026ac                        __zero_table_end__ = .
+                0x1f8026ac                        __etext = ALIGN (0x4)
 
-.data           0x20000000      0xeb8 load address 0x1f8025f4
+.data           0x20000000      0xeb8 load address 0x1f8026ac
                 0x20000000                        __data_start__ = .
  *(.data.__VECTOR_TABLE)
  .data.__VECTOR_TABLE
@@ -751,114 +750,115 @@ END GROUP
  *(.data)
  *(.data.*)
  .data.g_app_rf_pkt_buf
-                0x200000c0       0x17 Obj/24g_data_xfer_slp_main.o
+                0x200000c0       0x18 Obj/24g_data_xfer_slp_main.o
                 0x200000c0                g_app_rf_pkt_buf
- .data.is_rx    0x200000d7        0x1 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+ .data.is_rx    0x200000d8        0x1 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+ *fill*         0x200000d9        0x3 
  .data.rf_2g4_call_desc_list_rx
-                0x200000d8       0x18 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
-                0x200000d8                rf_2g4_call_desc_list_rx
+                0x200000dc       0x18 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+                0x200000dc                rf_2g4_call_desc_list_rx
  .data.rf_2g4_call_desc_list_tx
-                0x200000f0       0x18 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
-                0x200000f0                rf_2g4_call_desc_list_tx
+                0x200000f4       0x18 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+                0x200000f4                rf_2g4_call_desc_list_tx
  .data.rf_2g4_common_desc_pll_delay
-                0x20000108        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+                0x2000010c        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4.o)
  .data.rf_call_desc_list_rx_process
-                0x20000110       0x50 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x20000110                rf_call_desc_list_rx_process
+                0x20000114       0x50 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x20000114                rf_call_desc_list_rx_process
  .data.rf_call_desc_list_tx_process
-                0x20000160       0x70 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x20000160                rf_call_desc_list_tx_process
+                0x20000164       0x70 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x20000164                rf_call_desc_list_tx_process
  .data.rf_common_desc_empty
-                0x200001d0        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x200001d0                rf_common_desc_empty
+                0x200001d4        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x200001d4                rf_common_desc_empty
  .data.rf_common_desc_mdm_off
-                0x200001d8        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x200001d8                rf_common_desc_mdm_off
+                0x200001dc        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x200001dc                rf_common_desc_mdm_off
  .data.rf_common_desc_mdm_rxon
-                0x200001e0        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x200001e0                rf_common_desc_mdm_rxon
+                0x200001e4        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x200001e4                rf_common_desc_mdm_rxon
  .data.rf_common_desc_mdm_txoff
-                0x200001e8        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x200001e8                rf_common_desc_mdm_txoff
+                0x200001ec        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x200001ec                rf_common_desc_mdm_txoff
  .data.rf_common_desc_mdm_txon
-                0x200001f0        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x200001f0                rf_common_desc_mdm_txon
+                0x200001f4        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x200001f4                rf_common_desc_mdm_txon
  .data.rf_common_desc_resetmdm
-                0x200001f8        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x200001f8                rf_common_desc_resetmdm
+                0x200001fc        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x200001fc                rf_common_desc_resetmdm
  .data.rf_common_desc_rf_off
-                0x20000200        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x20000200                rf_common_desc_rf_off
+                0x20000204        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x20000204                rf_common_desc_rf_off
  .data.rf_common_desc_rf_rxon
-                0x20000208        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x20000208                rf_common_desc_rf_rxon
+                0x2000020c        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x2000020c                rf_common_desc_rf_rxon
  .data.rf_common_desc_rf_tx_dac_off
-                0x20000210        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x20000210                rf_common_desc_rf_tx_dac_off
+                0x20000214        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x20000214                rf_common_desc_rf_tx_dac_off
  .data.rf_common_desc_rf_tx_dac_on
-                0x20000218        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x20000218                rf_common_desc_rf_tx_dac_on
+                0x2000021c        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x2000021c                rf_common_desc_rf_tx_dac_on
  .data.rf_common_desc_rf_tx_pa_off
-                0x20000220        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x20000220                rf_common_desc_rf_tx_pa_off
+                0x20000224        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x20000224                rf_common_desc_rf_tx_pa_off
  .data.rf_common_desc_rf_tx_pa_on
-                0x20000228        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x20000228                rf_common_desc_rf_tx_pa_on
+                0x2000022c        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x2000022c                rf_common_desc_rf_tx_pa_on
  .data.rf_common_desc_setfreq
-                0x20000230       0x18 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x20000230                rf_common_desc_setfreq
+                0x20000234       0x18 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x20000234                rf_common_desc_setfreq
  .data.rf_common_desc_tx_carrier
-                0x20000248        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x20000248                rf_common_desc_tx_carrier
+                0x2000024c        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x2000024c                rf_common_desc_tx_carrier
  .data.rf_common_desc_tx_end_delay
-                0x20000250        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
-                0x20000250                rf_common_desc_tx_end_delay
- .data.g_lp     0x20000258        0x3 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
-                0x20000258                g_lp
- *fill*         0x2000025b        0x1 
+                0x20000254        0x8 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+                0x20000254                rf_common_desc_tx_end_delay
+ .data.g_lp     0x2000025c        0x3 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x2000025c                g_lp
+ *fill*         0x2000025f        0x1 
  .data.rf_common_desc_mdm_txon_ext
-                0x2000025c       0x18 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
-                0x2000025c                rf_common_desc_mdm_txon_ext
+                0x20000260       0x18 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x20000260                rf_common_desc_mdm_txon_ext
  .data.rf_common_desc_pll_on_3
-                0x20000274       0x50 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
-                0x20000274                rf_common_desc_pll_on_3
+                0x20000278       0x50 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x20000278                rf_common_desc_pll_on_3
  .data.rf_common_desc_rfpll_off
-                0x200002c4       0x38 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
-                0x200002c4                rf_common_desc_rfpll_off
+                0x200002c8       0x38 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x200002c8                rf_common_desc_rfpll_off
  .data.rf_common_desc_rfrx_off
-                0x200002fc       0x28 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
-                0x200002fc                rf_common_desc_rfrx_off
+                0x20000300       0x28 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x20000300                rf_common_desc_rfrx_off
  .data.rf_common_desc_rfrx_on
-                0x20000324       0x28 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
-                0x20000324                rf_common_desc_rfrx_on
+                0x20000328       0x28 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x20000328                rf_common_desc_rfrx_on
  .data.rf_common_desc_rftx_off
-                0x2000034c       0x18 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
-                0x2000034c                rf_common_desc_rftx_off
+                0x20000350       0x18 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x20000350                rf_common_desc_rftx_off
  .data.rf_common_desc_rftx_on
-                0x20000364       0x18 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
-                0x20000364                rf_common_desc_rftx_on
+                0x20000368       0x18 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x20000368                rf_common_desc_rftx_on
  .data.rf_common_desc_rx_setfreq
-                0x2000037c       0x90 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
-                0x2000037c                rf_common_desc_rx_setfreq
+                0x20000380       0x90 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x20000380                rf_common_desc_rx_setfreq
  .data.rf_common_desc_tx_setfreq
-                0x2000040c       0x90 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
-                0x2000040c                rf_common_desc_tx_setfreq
+                0x20000410       0x90 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+                0x20000410                rf_common_desc_tx_setfreq
  .data.rf_desc_dcoc_calib_rx_off
-                0x2000049c       0x18 ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
-                0x2000049c                rf_desc_dcoc_calib_rx_off
+                0x200004a0       0x18 ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
+                0x200004a0                rf_desc_dcoc_calib_rx_off
  .data.rf_desc_dcoc_calib_rx_on
-                0x200004b4       0x38 ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
-                0x200004b4                rf_desc_dcoc_calib_rx_on
-                0x200004ec                        . = ALIGN (0x4)
+                0x200004b8       0x38 ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
+                0x200004b8                rf_desc_dcoc_calib_rx_on
+                0x200004f0                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array)
                 [!provide]                        PROVIDE (__preinit_array_end = .)
-                0x200004ec                        . = ALIGN (0x4)
+                0x200004f0                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array)
                 [!provide]                        PROVIDE (__init_array_end = .)
-                0x200004ec                        . = ALIGN (0x4)
+                0x200004f0                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array)
@@ -866,13 +866,13 @@ END GROUP
  *(.jcr*)
  *(.ram_code_section .ram_code_section.*)
  .ram_code_section
-                0x200004ec       0x84 Obj/t1001_system.o
-                0x200004ec                unused_gpio_mask_parse_and_set
-                0x20000550                delay_us
+                0x200004f0       0x84 Obj/t1001_system.o
+                0x200004f0                unused_gpio_mask_parse_and_set
+                0x20000554                delay_us
  .ram_code_section
-                0x20000570       0x36 Obj/t1001_t1001_it_2g4.o
-                0x20000570                RADIO_DMA_Handler
- *fill*         0x200005a6       0x1a 
+                0x20000574       0x36 Obj/t1001_t1001_it_2g4.o
+                0x20000574                RADIO_DMA_Handler
+ *fill*         0x200005aa       0x16 
  .ram_code_section
                 0x200005c0        0xa Obj/t1001_crt0.o
                 0x200005c0                trap_handler
@@ -1063,23 +1063,23 @@ END GROUP
                 0x00000001                        ASSERT ((__StackLimit >= __HeapLimit), region RAM overflowed with stack)
 OUTPUT(Obj/24g_data_xfer_slp.elf elf32-littleriscv)
 
-.debug_info     0x00000000    0x17c5c
- .debug_info    0x00000000     0x134a Obj/24g_data_xfer_slp_main.o
- .debug_info    0x0000134a     0x1653 Obj/drv_omw_uart.o
- .debug_info    0x0000299d      0xabb Obj/drv_omw_gpio.o
- .debug_info    0x00003458     0x195a Obj/drv_omw_timer.o
- .debug_info    0x00004db2      0xb6c Obj/misc_omw_dbg.o
- .debug_info    0x0000591e      0xa4b Obj/misc_Inital.o
- .debug_info    0x00006369      0x753 Obj/drv_key_scan.o
- .debug_info    0x00006abc     0x212e Obj/t1001_system.o
- .debug_info    0x00008bea      0x10b Obj/t1001_t1001_it_2g4.o
- .debug_info    0x00008cf5     0x12bd Obj/t1001_t1001_sleep_2g4.o
- .debug_info    0x00009fb2      0x474 Obj/t1001_startup.o
- .debug_info    0x0000a426     0x347a ..\lib2g4_slp.a(t1001_t1001_2g4.o)
- .debug_info    0x0000d8a0     0x30a1 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
- .debug_info    0x00010941     0x5233 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
- .debug_info    0x00015b74      0x953 ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
- .debug_info    0x000164c7     0x1795 ..\lib2g4_slp.a(t1001_t1002_otp_cfg.o)
+.debug_info     0x00000000    0x17c59
+ .debug_info    0x00000000     0x1347 Obj/24g_data_xfer_slp_main.o
+ .debug_info    0x00001347     0x1653 Obj/drv_omw_uart.o
+ .debug_info    0x0000299a      0xabb Obj/drv_omw_gpio.o
+ .debug_info    0x00003455     0x195a Obj/drv_omw_timer.o
+ .debug_info    0x00004daf      0xb6c Obj/misc_omw_dbg.o
+ .debug_info    0x0000591b      0xa4b Obj/misc_Inital.o
+ .debug_info    0x00006366      0x753 Obj/drv_key_scan.o
+ .debug_info    0x00006ab9     0x212e Obj/t1001_system.o
+ .debug_info    0x00008be7      0x10b Obj/t1001_t1001_it_2g4.o
+ .debug_info    0x00008cf2     0x12bd Obj/t1001_t1001_sleep_2g4.o
+ .debug_info    0x00009faf      0x474 Obj/t1001_startup.o
+ .debug_info    0x0000a423     0x347a ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+ .debug_info    0x0000d89d     0x30a1 ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+ .debug_info    0x0001093e     0x5233 ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+ .debug_info    0x00015b71      0x953 ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
+ .debug_info    0x000164c4     0x1795 ..\lib2g4_slp.a(t1001_t1002_otp_cfg.o)
 
 .debug_abbrev   0x00000000     0x2edf
  .debug_abbrev  0x00000000      0x3bb Obj/24g_data_xfer_slp_main.o
@@ -1181,23 +1181,23 @@ OUTPUT(Obj/24g_data_xfer_slp.elf elf32-littleriscv)
  .debug_rnglists
                 0x000002c3       0x25 Obj/t1001_startup.o
 
-.debug_line     0x00000000     0x88e7
- .debug_line    0x00000000      0xcb3 Obj/24g_data_xfer_slp_main.o
- .debug_line    0x00000cb3      0x7c0 Obj/drv_omw_uart.o
- .debug_line    0x00001473      0x598 Obj/drv_omw_gpio.o
- .debug_line    0x00001a0b      0x42b Obj/drv_omw_timer.o
- .debug_line    0x00001e36      0x9d2 Obj/misc_omw_dbg.o
- .debug_line    0x00002808      0x2ec Obj/misc_Inital.o
- .debug_line    0x00002af4      0x57f Obj/drv_key_scan.o
- .debug_line    0x00003073      0x503 Obj/t1001_system.o
- .debug_line    0x00003576      0x132 Obj/t1001_t1001_it_2g4.o
- .debug_line    0x000036a8      0x6d1 Obj/t1001_t1001_sleep_2g4.o
- .debug_line    0x00003d79      0x222 Obj/t1001_startup.o
- .debug_line    0x00003f9b     0x1b0d ..\lib2g4_slp.a(t1001_t1001_2g4.o)
- .debug_line    0x00005aa8      0x81f ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
- .debug_line    0x000062c7     0x136a ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
- .debug_line    0x00007631      0x928 ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
- .debug_line    0x00007f59      0x98e ..\lib2g4_slp.a(t1001_t1002_otp_cfg.o)
+.debug_line     0x00000000     0x8a2a
+ .debug_line    0x00000000      0xdf6 Obj/24g_data_xfer_slp_main.o
+ .debug_line    0x00000df6      0x7c0 Obj/drv_omw_uart.o
+ .debug_line    0x000015b6      0x598 Obj/drv_omw_gpio.o
+ .debug_line    0x00001b4e      0x42b Obj/drv_omw_timer.o
+ .debug_line    0x00001f79      0x9d2 Obj/misc_omw_dbg.o
+ .debug_line    0x0000294b      0x2ec Obj/misc_Inital.o
+ .debug_line    0x00002c37      0x57f Obj/drv_key_scan.o
+ .debug_line    0x000031b6      0x503 Obj/t1001_system.o
+ .debug_line    0x000036b9      0x132 Obj/t1001_t1001_it_2g4.o
+ .debug_line    0x000037eb      0x6d1 Obj/t1001_t1001_sleep_2g4.o
+ .debug_line    0x00003ebc      0x222 Obj/t1001_startup.o
+ .debug_line    0x000040de     0x1b0d ..\lib2g4_slp.a(t1001_t1001_2g4.o)
+ .debug_line    0x00005beb      0x81f ..\lib2g4_slp.a(t1001_t1001_2g4_radio.o)
+ .debug_line    0x0000640a     0x136a ..\lib2g4_slp.a(t1001_t1002_chip_radio.o)
+ .debug_line    0x00007774      0x928 ..\lib2g4_slp.a(t1001_t1002_dcoc_calib.o)
+ .debug_line    0x0000809c      0x98e ..\lib2g4_slp.a(t1001_t1002_otp_cfg.o)
 
 .debug_str      0x00000000     0x8458
  .debug_str     0x00000000     0x8458 Obj/24g_data_xfer_slp_main.o
