@@ -474,7 +474,7 @@ int main(void)
 
     omw_svc_2g4_init(&tmp_rf_cfg);
 
-    omw_rf_set_tx_power(8);   // 0 dbm, int: -25 ~ 12
+    omw_rf_set_tx_power(10);   // 0 dbm, int: -25 ~ 12
 
     RF_2G4_PrepareStart();
     RF_2G4_UpdateDesc_TxPkt();

@@ -746,8 +746,8 @@ int main(void)
 1f8006ec:	850a                	mv	a0,sp
 1f8006ee:	743000ef          	jal	1f801630 <omw_svc_2g4_init>
 
-    omw_rf_set_tx_power(8);   // 0 dbm, int: -25 ~ 12
-1f8006f2:	4521                	li	a0,8
+    omw_rf_set_tx_power(10);   // 0 dbm, int: -25 ~ 12
+1f8006f2:	4529                	li	a0,10
 1f8006f4:	7a3000ef          	jal	1f801696 <omw_rf_set_tx_power>
 
     RF_2G4_PrepareStart();
