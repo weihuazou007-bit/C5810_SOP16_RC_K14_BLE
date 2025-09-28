@@ -8,7 +8,7 @@ Obj/24g_data_xfer_slp_main.o: ../main.c \
  ../../../modules/drv/t1001/t1001_gpio.h \
  ../../../modules/drv/t1001/t1001.h ../../../modules/misc/Inital.h \
  ../../../modules/drv/omw_timer.h ../../../modules/drv/omw_gpio.h \
- ../../../hal/include/t100x_hal_2g4.h \
+ ../../../modules/drv/omw_wdt.h ../../../hal/include/t100x_hal_2g4.h \
  ../../../modules/drv/t1001/t100x_2g4_def.h \
  ../../../hal/include/t100x_hal_rf.h ../../../modules/drv/key_scan.h
 ../../../modules/drv/t1001/t1001.h:
@@ -24,6 +24,7 @@ Obj/24g_data_xfer_slp_main.o: ../main.c \
 ../../../modules/misc/Inital.h:
 ../../../modules/drv/omw_timer.h:
 ../../../modules/drv/omw_gpio.h:
+../../../modules/drv/omw_wdt.h:
 ../../../hal/include/t100x_hal_2g4.h:
 ../../../modules/drv/t1001/t100x_2g4_def.h:
 ../../../hal/include/t100x_hal_rf.h:

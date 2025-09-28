@@ -7,19 +7,23 @@
 
 #include <stdio.h>
 #include "string.h"
-
+#include "omw_wdt.h"
 #include "t100x_hal_2g4.h"
 #include "key_scan.h"
+
 
 // only for demo
 #define SLEEP_ELAPSE 0xFFFFFFFF // ms
 #define PAYLOAD_WIDTH 11        // 2 bytes header + 4 bytes rolling code + 2 bytes cmd + 1 bytes seq + 1 bytes crc
 #define APP_PKT_HEADER1 0x55
 #define APP_PKT_HEADER2 0xAA
+
 #define ROLLING_CODE_ADDR1 0x1F803F14
 #define ROLLING_CODE_ADDR2 0x1F803F15
 #define ROLLING_CODE_ADDR3 0x1F803F16
 #define ROLLING_CODE_ADDR4 0x1F803F17
+#define ROLLING_CODE_ADDR5 0x1F803F18
+#define ROLLING_CODE_ADDR6 0x1F803F19
 
 #define RF_PKT_ID_HEADER1 0+13
 #define RF_PKT_ID_HEADER2 1+13
@@ -65,7 +69,10 @@
 #define LED_CMD_GROUP4_MATCH_ID 0xCC    //长按-组4对码
 #define LED_CMD_GROUP4_CLEAR_ID 0xCD    //长按-组4清码
 
-
+#ifdef OMW_WDT
+#define WDT_FEED_THRESHOLD_VALUE    500       // ms
+#define WDT_FEED_TIME               500     // ms
+#endif
 void RF_2G4_PrepareStart(void);
 void RF_2G4_UpdateDesc_TxPkt(void);
 void RF_2G4_UpdateDesc_RxPkt(void);
@@ -124,10 +131,9 @@ uint8_t app_check_sum(uint8_t *buf, int len) // 获取校验和
     return (sum);
 }
 
-#if (!defined(OMW_2G4_ROLE_SLAVE) && !defined(OMW_2G4_ROLE_SLAVE_NO_SLP)) || defined(OMW_2G4_RX_ON_SLEEP)
 //only for demo
-#define RX_DATA_LEN  (sizeof(tx_ble_adv_data_buf))
-#define MAX_RX_DATA_BUF_LEN  8
+#define RX_DATA_LEN  (sizeof(g_app_rf_pkt_buf))
+#define MAX_RX_DATA_BUF_LEN  24
 uint32_t rx_ble_adv_data_buf[MAX_RX_DATA_BUF_LEN];
 
 int  sync_cnts, crc_ok_cnts;
@@ -151,11 +157,6 @@ void omw_svc_24g_rx_end(uint8_t is_crc_err)
     {//data is rcved into rx_ble_adv_data_buf
         //only for demo, if call omw_svc_24g_rx_end when not wakeup fully, should not call printf(@flash)
         crc_ok_cnts++;
-        if (rx_ble_adv_data_buf[0] == 0x15201042 && rx_ble_adv_data_buf[1] == 0x349382EB)
-        {
-//			printf("rx data: %08X, %08X, %08X, %08X, %08X\n", (unsigned int)rx_ble_adv_data_buf[0], (unsigned int)rx_ble_adv_data_buf[1], (unsigned int)rx_ble_adv_data_buf[2], (unsigned int)rx_ble_adv_data_buf[3], (unsigned int)rx_ble_adv_data_buf[4]);
-//          printf("sync: %u, crc ok: %u\n", (unsigned int)sync_cnts, (unsigned int)crc_ok_cnts);
-        }
     }
     //TODO: your code end
 }
@@ -165,7 +166,6 @@ void omw_svc_24g_tx_end()
 {
     //TODO: Custom code after TX, should NOT place huge codes here
 }
-#endif
 //wkup_type: 0 timeout,  != 0 GPIO trigger, mask
 //reture: 0 goto sleep again, 1 fully wake-up
 //DO NOT CALL omw_sleep_goto_sleep in omw_sleep_wkup_worker
@@ -175,53 +175,6 @@ __RAM_CODE_SECTION
 uint8_t omw_sleep_wkup_worker(uint32_t wkup_type)
 {
     if (wkup_type)  return 1;  //wakeup fully
-
-    int chl_idx = 0;
-    uint8_t chl_map[]     = {38,  62, 116};
-    uint8_t ble_chl_map[] = {37,  38, 39};
-
-    __enable_irq();
-    //only for demo
-    while(1)
-    {
-        #ifdef OMW_EN_WDG
-        if (SYS_CTRL->WDT_CFG != 0)
-        {
-            uint32_t cur_fd_wdt_val = *(volatile uint32_t *)(SYS_CTRL_BASE + WTD_SET_ADDR);
-            FEED_WTD(cur_fd_wdt_val);
-        }
-        #endif
-
-        omw_svc_2g4_tx_data(tx_ble_adv_data_buf, sizeof(tx_ble_adv_data_buf), chl_map[chl_idx], ble_chl_map[chl_idx]);
-
-        ////wait for TX done
-        while(rf_2g4_mgr.status_WTR)
-        {
-            __WFI();
-        }
-
-        #ifdef OMW_2G4_RX_ON_SLEEP
-        omw_svc_2g4_rx_data((uint8_t*)rx_ble_adv_data_buf, RX_DATA_LEN, 62, 38);
-
-        while(rf_2g4_mgr.status_WTR)
-        {
-            __WFI();
-        }
-        #endif
-
-        if (sizeof(tx_ble_adv_data_buf) > 8)
-        {
-            tx_ble_adv_data_buf[sizeof(tx_ble_adv_data_buf) - 1]++;
-        }
-
-        chl_idx++;
-        if (chl_idx >= sizeof(chl_map))
-        {
-            break;
-        }
-    }
-
-    __disable_irq();
 
     return 0; //not wakeup fully
 }
@@ -444,6 +397,7 @@ void test_tx_packet(void)
 
 int main(void)
 {
+    omw_dbg_init();
     omw_rf_init();
 
     #if (!defined(OMW_2G4_ROLE_SLAVE) && !defined(OMW_2G4_ROLE_SLAVE_NO_SLP))|| defined(OMW_2G4_RX_ON_SLEEP)
@@ -451,7 +405,7 @@ int main(void)
     #endif
 
     omw_2g4_param_t tmp_rf_cfg = {
-        .channel = 60,
+        .channel = 38,
         .phy_mode = RF_RATE_1M,  //2M: RF_RATE_2M
         .preamble_len = 1, //2M: 2
         .access_code = { 0xD6, 0xBE, 0x89, 0x8E },
@@ -465,13 +419,14 @@ int main(void)
         .crc_init = 0x555555,
         .crc_poly = 0x100065b,
 
-        #if (!defined(OMW_2G4_ROLE_SLAVE) && !defined(OMW_2G4_ROLE_SLAVE_NO_SLP)) || defined(OMW_2G4_RX_ON_SLEEP) || defined(OMW_2G4_ROLE_BOTH)
-        //only for demo
+       //only for demo
         .rx_timeout = 0x5000,
         .fifo_len   = RX_DATA_LEN,
-        #endif
+		
     };
-
+    /**BLE广播信道为37，38，39
+	 *对应的channel为38，62，116
+	  以tx_data为例：omw_svc_2g4_tx_data()**/
     omw_svc_2g4_init(&tmp_rf_cfg);
 
     omw_rf_set_tx_power(10);   // 0 dbm, int: -25 ~ 12
@@ -483,31 +438,20 @@ int main(void)
     //RETENTION RAM CFG: 0x7A=16KB,  0x3A=8KB,  0x1A=4KB
     AON_CTRL->AON_CTRL0 = 0x7A;
 
-	#ifdef OMW_2G4_ROLE_SLAVE_NO_SLP
-	hc_Timer_init();
-    hc_gpio_init();
-	printf("start 2g4 data xfer test[tx_no_slp]!\n");
     omw_svc_2g4_en_whiten_tx(1);
-	#else
-    #ifdef OMW_2G4_ROLE_SLAVE_ON_SLP
-	printf("start 2g4 data xfer test[tx]!\n");
-    omw_svc_2g4_en_whiten_tx(1);
-    //set sleep len and goto sleep
-    omw_sleep_set_sleep_len(SLEEP_ELAPSE);
-	hc_gpio_init();
-	hc_Timer_init();
-	// omw_sleep_goto_sleep();
-    #else
-    #ifndef OMW_2G4_ROLE_SLAVE_NO_SLP
-	omw_gpio_set_output_en(OMW_GPIO_PIN19,ENABLE);
-	omw_gpio_set_output(OMW_GPIO_PIN19,HIGH);
-	printf("start 2g4 data xfer test[rx]!\n");
     omw_svc_2g4_en_whiten_rx(1);
-    omw_svc_2g4_rx_data((uint8_t*)rx_ble_adv_data_buf, RX_DATA_LEN, 62, 38);
+    hc_gpio_init();
+	hc_Timer_init();
+    omw_sleep_set_sleep_len(SLEEP_ELAPSE);
+    omw_svc_2g4_set_idle(); // 2.4G进入idle模式
+	omw_wdt_en(ENABLE);
 
-    #endif
-    #endif
-    #endif
+    tx_ble_adv_data_buf[2] = REG_RD(ROLLING_CODE_ADDR6);
+	tx_ble_adv_data_buf[3] = REG_RD(ROLLING_CODE_ADDR5);
+	tx_ble_adv_data_buf[4] = REG_RD(ROLLING_CODE_ADDR4);
+	tx_ble_adv_data_buf[5] = REG_RD(ROLLING_CODE_ADDR3);
+	tx_ble_adv_data_buf[6] = REG_RD(ROLLING_CODE_ADDR2);
+	tx_ble_adv_data_buf[7] = REG_RD(ROLLING_CODE_ADDR1);
 
     while(1)
     {
@@ -567,6 +511,7 @@ int main(void)
         #endif
 #else
         // KEY_statusswitch();
+        omw_wdt_feed(WDT_FEED_TIME); //喂狗
         omw_timer_it_en(TIMER0, ENABLE);
         if (Key_status) // 中断每20ms清除一次，作为按键消抖
         {
@@ -605,6 +550,8 @@ int main(void)
                 omw_gpio_set_output(OMW_GPIO_PIN17, HIGH);
 #else // 芯片亮灯（正逻辑）
                 omw_gpio_set_output(OMW_GPIO_PIN15, LOW);
+                omw_sleep_goto_sleep();
+				omw_svc_2g4_set_idle(); // 2.4G进入idle模式
 #endif
             }
         }

@@ -10,7 +10,7 @@ ProjectPath            :=./
 IntermediateDirectory  :=Obj
 OutDir                 :=$(IntermediateDirectory)
 User                   :=Administrator
-Date                   :=11/09/2025
+Date                   :=28/09/2025
 CDKPath                :=D:/HolyChip_IDE/cdk-windows-V2.24.5-20250108-1536/install
 ToolchainPath          :=D:/HolyChip_IDE/cdk-windows-V2.24.5-20250108-1536/CDKRepo/Toolchain/XTGccElfNewlib/V3.0.1/R/
 LinkerName             :=riscv64-unknown-elf-gcc
@@ -72,8 +72,8 @@ ASFLAGS  :=-mcpu=e902m  -Wa,--gstabs -ffunction-sections -fdata-sections -pipe
 PreprocessFlags  :=-mcpu=e902m -O1  -g  -Wall -ffunction-sections -fdata-sections -pipe 
 
 
-Objects0=$(IntermediateDirectory)/24g_data_xfer_slp_main$(ObjectSuffix) $(IntermediateDirectory)/drv_omw_uart$(ObjectSuffix) $(IntermediateDirectory)/drv_omw_gpio$(ObjectSuffix) $(IntermediateDirectory)/drv_omw_timer$(ObjectSuffix) $(IntermediateDirectory)/misc_omw_dbg$(ObjectSuffix) $(IntermediateDirectory)/misc_Inital$(ObjectSuffix) $(IntermediateDirectory)/t1001_t1001_uart$(ObjectSuffix) $(IntermediateDirectory)/t1001_t1001_gpio$(ObjectSuffix) $(IntermediateDirectory)/drv_key_scan$(ObjectSuffix) $(IntermediateDirectory)/t1001_system$(ObjectSuffix) \
-	$(IntermediateDirectory)/t1001_t1001_it_2g4$(ObjectSuffix) $(IntermediateDirectory)/t1001_t1001_sleep_2g4$(ObjectSuffix) $(IntermediateDirectory)/t1001_crt0$(ObjectSuffix) $(IntermediateDirectory)/t1001_startup$(ObjectSuffix) $(IntermediateDirectory)/t1001_context_switch$(ObjectSuffix) 
+Objects0=$(IntermediateDirectory)/24g_data_xfer_slp_main$(ObjectSuffix) $(IntermediateDirectory)/drv_omw_uart$(ObjectSuffix) $(IntermediateDirectory)/drv_omw_gpio$(ObjectSuffix) $(IntermediateDirectory)/drv_omw_timer$(ObjectSuffix) $(IntermediateDirectory)/misc_omw_dbg$(ObjectSuffix) $(IntermediateDirectory)/misc_Inital$(ObjectSuffix) $(IntermediateDirectory)/t1001_t1001_uart$(ObjectSuffix) $(IntermediateDirectory)/t1001_t1001_gpio$(ObjectSuffix) $(IntermediateDirectory)/drv_key_scan$(ObjectSuffix) $(IntermediateDirectory)/drv_omw_wdt$(ObjectSuffix) \
+	$(IntermediateDirectory)/t1001_system$(ObjectSuffix) $(IntermediateDirectory)/t1001_t1001_it_2g4$(ObjectSuffix) $(IntermediateDirectory)/t1001_t1001_sleep_2g4$(ObjectSuffix) $(IntermediateDirectory)/t1001_crt0$(ObjectSuffix) $(IntermediateDirectory)/t1001_startup$(ObjectSuffix) $(IntermediateDirectory)/t1001_context_switch$(ObjectSuffix) 
 
 
 
@@ -145,6 +145,11 @@ $(IntermediateDirectory)/drv_key_scan$(ObjectSuffix): ../../../modules/drv/key_s
 	$(CC) $(SourceSwitch) ../../../modules/drv/key_scan.c $(CFLAGS) -MMD -MP -MT$(IntermediateDirectory)/drv_key_scan$(ObjectSuffix) -MF$(IntermediateDirectory)/drv_key_scan$(DependSuffix) $(ObjectSwitch)$(IntermediateDirectory)/drv_key_scan$(ObjectSuffix) $(IncludeCPath) $(IncludePackagePath)
 Lst/drv_key_scan$(PreprocessSuffix): ../../../modules/drv/key_scan.c
 	$(CC) $(CFLAGS)$(IncludeCPath) $(PreprocessOnlySwitch) $(OutputSwitch) Lst/drv_key_scan$(PreprocessSuffix) ../../../modules/drv/key_scan.c
+
+$(IntermediateDirectory)/drv_omw_wdt$(ObjectSuffix): ../../../modules/drv/omw_wdt.c  
+	$(CC) $(SourceSwitch) ../../../modules/drv/omw_wdt.c $(CFLAGS) -MMD -MP -MT$(IntermediateDirectory)/drv_omw_wdt$(ObjectSuffix) -MF$(IntermediateDirectory)/drv_omw_wdt$(DependSuffix) $(ObjectSwitch)$(IntermediateDirectory)/drv_omw_wdt$(ObjectSuffix) $(IncludeCPath) $(IncludePackagePath)
+Lst/drv_omw_wdt$(PreprocessSuffix): ../../../modules/drv/omw_wdt.c
+	$(CC) $(CFLAGS)$(IncludeCPath) $(PreprocessOnlySwitch) $(OutputSwitch) Lst/drv_omw_wdt$(PreprocessSuffix) ../../../modules/drv/omw_wdt.c
 
 $(IntermediateDirectory)/t1001_system$(ObjectSuffix): ../../../modules/core/t1001/system.c  
 	$(CC) $(SourceSwitch) ../../../modules/core/t1001/system.c $(CFLAGS) -MMD -MP -MT$(IntermediateDirectory)/t1001_system$(ObjectSuffix) -MF$(IntermediateDirectory)/t1001_system$(DependSuffix) $(ObjectSwitch)$(IntermediateDirectory)/t1001_system$(ObjectSuffix) $(IncludeCPath) $(IncludePackagePath)

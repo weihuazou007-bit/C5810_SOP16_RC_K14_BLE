@@ -4,10 +4,10 @@
   <wxString Value="E:\Project\Software\holychip\TX\bss001-holychip-2.4g-Tx\24g_data_xfer_slp_ADV\app\24g_data_xfer_slp\cdk\24g_data_xfer_slp.cdkws" Name="m_workspaceName"/>
   <TabInfoArray Name="TabInfoArray">
     <TabInfo>
-      <wxString Value="E:\Project\Software\holychip\TX\bss001-holychip-2.4g-Tx\24g_data_xfer_slp_ADV\modules\core\t1001\e902_2g4_sleep.ld" Name="FileName"/>
+      <wxString Value="E:\Project\Software\holychip\TX\bss001-holychip-2.4g-Tx\24g_data_xfer_slp_ADV\app\24g_data_xfer_slp\main.c" Name="FileName"/>
       <wxString Value="24g_data_xfer_slp" Name="ProjectName"/>
-      <int Value="0" Name="FirstVisibleLine"/>
-      <int Value="0" Name="CurrentLine"/>
+      <int Value="490" Name="FirstVisibleLine"/>
+      <int Value="490" Name="CurrentLine"/>
       <wxArrayString Name="Bookmarks"/>
       <IntVector Name="CollapsedFolds"/>
     </TabInfo>

@@ -15,36 +15,53 @@
 #define OMW_HAS_LOG_UART
 #define OMW_BLE_CNTR_V0   //V2
 #define OMW_BLE_HOST_V0   //V1, V2
-
+#define OMW_WDT
 #define OMW_TIMER
-
+// #define SOP16_5812B	//5812B的SOP16封装debug打开该宏
 #define OMW_EN_DEEP_SLEEP
 #ifdef OMW_EN_DEEP_SLEEP
 
 #define DEVELOPMENT_BOARDS_ENABLE   0
 
-#if DEVELOPMENT_BOARDS_ENABLE
-#define CONFIG_OTP_PROGRAM   0
-#define CONFIG_FLASH_PROGRAM 1
-#else
 #define CONFIG_OTP_PROGRAM   1
-#define CONFIG_FLASH_PROGRAM 0
-#endif 
+#define CONFIG_FLASH_PROGRAM 1
 
-#if (CONFIG_FLASH_PROGRAM)
-//#define QSPI_VDD_FUNC_REG_VAL        0x18180000   //PIN 10, 11
-//#define QSPI_VDD_OE_REG_VAL          0x00000C00
-//#define QSPI_VDD_O_REG_VAL           0x00000C00
-
-#define QSPI_FLASH_FUNC_REG1_VAL     0x00190000  //PIN 10
-#define QSPI_FLASH_FUNC_REG2_VAL     0x19190019  //PIN 12,14,15
-//#define QSPI_REMAP_REG_VAL           0x00015423
+#if (CONFIG_FLASH_PROGRAM)	//*CONFIG_FLASH_PROGRAM*//
+#ifndef SOP16_5812B	
+#define QSPI_FLASH_FUNC_REG1_VAL    0x00190000  //PIN 10
+#define QSPI_FLASH_FUNC_REG2_VAL    0x19190019  //PIN 12，14，15
+#define QSPI_REMAP_REG_VAL          0x00543210
+#else
+#define QSPI_FLASH_FUNC_REG1_VAL    0x00190019  //PIN 4,6
+#define QSPI_FLASH_FUNC_REG2_VAL    0x00001919  //PIN 8,9
+#define QSPI_REMAP_REG_VAL          0x00543210
 #endif
+#endif	//*CONFIG_FLASH_PROGRAM*//
 
-#define OMW_GPIO_WAKEUP_MASK  0
-#define OMW_GPIO_nWAKEUP_MASK 0x380004 //(1 << OMW_LOG_UART_RX_PIN)
-#define OMW_UNUSED_GPIO_MASK     (0xC72BF8)
-#define OMW_WHEN_SLEEP_GPIO_MASK (0xC72BF8)
+#ifndef SOP16_5812B		//*sleep_gpio_fun*****//
+// #define OMW_GPIO_WAKEUP_MASK  0					//高电平唤醒使能，bit位置1对应GPIO使能，休眠时该GPIO口状态为下拉
+// #define OMW_GPIO_nWAKEUP_MASK 0x00080000 			//低电平唤醒使能，bit位置1对应GPIO使能，休眠时该GPIO口状态为上拉
+// #define OMW_UNUSED_GPIO_MASK     (0xC72BF8)		//工作状态时，未使用的GPIO配置宏。置0使能，使能后，如未进行单独的GPIO配置，则该GPIO状态为上电默认状态。相反置1，则保持高阻态。flash通讯脚位必须置0
+// #define OMW_WHEN_SLEEP_GPIO_MASK (0xF7FFFF)		//休眠状态时，使用GPIO配置宏。置0使能，使能后，该GPIO口保持休眠前状态，与唤醒宏配合使用注意。置1，休眠时保持高阻态
+
+#define OMW_GPIO_WAKEUP_MASK      0    // 高电平唤醒不用
+#define OMW_GPIO_nWAKEUP_MASK     0x000007    // GPIO0,1,2 低电平唤醒
+#define OMW_UNUSED_GPIO_MASK      0xC723F8    // 
+#define OMW_WHEN_SLEEP_GPIO_MASK  0xFFFFF8    // 睡眠时保留0,1,2可唤醒
+
+
+#else
+// #define OMW_GPIO_WAKEUP_MASK  0
+// #define OMW_GPIO_nWAKEUP_MASK 0x000004 
+// #define OMW_UNUSED_GPIO_MASK     (0xC720A8)
+// #define OMW_WHEN_SLEEP_GPIO_MASK (0xFFFFFB)
+
+#define OMW_GPIO_WAKEUP_MASK      0    // 高电平唤醒不用
+#define OMW_GPIO_nWAKEUP_MASK     0x000007    // GPIO0,1,2 低电平唤醒
+#define OMW_UNUSED_GPIO_MASK      0xC723F8    // 21个GPIO，未使用的屏蔽
+#define OMW_WHEN_SLEEP_GPIO_MASK  0xFFFFF8    // 睡眠时保留0,1,2可唤醒
+
+#endif		//*sleep_gpio_fun*****//
 
 #define OMW_SAVE_UART0_REGS
 #define OMW_FLASH_VDDIO_PIN1  0xff

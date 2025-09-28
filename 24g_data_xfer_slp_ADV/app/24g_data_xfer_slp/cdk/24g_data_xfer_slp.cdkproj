@@ -32,6 +32,7 @@
         <File Name="../../../modules/drv/key_scan.c">
           <FileOption/>
         </File>
+        <File Name="../../../modules/drv/omw_wdt.c"/>
       </VirtualDirectory>
       <File Name="../../../modules/drv/omw_uart.c">
         <FileOption/>

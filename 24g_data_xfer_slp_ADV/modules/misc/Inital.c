@@ -30,12 +30,26 @@ void hc_gpio_init(void)
 
 #else // 芯片
 //设置列IO的输出使能，10，11，12，14
-	omw_gpio_set_output_en(OMW_GPIO_PIN10, ENABLE);
-	omw_gpio_set_output_en(OMW_GPIO_PIN11, ENABLE);
-	omw_gpio_set_output_en(OMW_GPIO_PIN12, ENABLE);
-	omw_gpio_set_output_en(OMW_GPIO_PIN14, ENABLE);
+omw_gpio_init(OMW_GPIO_PIN10,OMW_GPIO_MODE_IN_FLOATING,OMW_GPIO_DRIVE_STRENTH3);//GPIO10推挽输出：状态floating，output使能，默认输出低	
+omw_gpio_set_output_en(OMW_GPIO_PIN10,ENABLE);
+omw_gpio_set_output(OMW_GPIO_PIN10,LOW);
+
+omw_gpio_init(OMW_GPIO_PIN11,OMW_GPIO_MODE_IN_FLOATING,OMW_GPIO_DRIVE_STRENTH3);//GPIO11推挽输出：状态floating，output使能，默认输出低	
+omw_gpio_set_output_en(OMW_GPIO_PIN11,ENABLE);
+omw_gpio_set_output(OMW_GPIO_PIN11,LOW);
+
+omw_gpio_init(OMW_GPIO_PIN12,OMW_GPIO_MODE_IN_FLOATING,OMW_GPIO_DRIVE_STRENTH3);//GPIO12推挽输出：状态floating，output使能，默认输出低	
+omw_gpio_set_output_en(OMW_GPIO_PIN12,ENABLE);
+omw_gpio_set_output(OMW_GPIO_PIN12,LOW);
+
+omw_gpio_init(OMW_GPIO_PIN14,OMW_GPIO_MODE_IN_FLOATING,OMW_GPIO_DRIVE_STRENTH3);//GPIO14推挽输出：状态floating，output使能，默认输出低	
+omw_gpio_set_output_en(OMW_GPIO_PIN14,ENABLE);
+omw_gpio_set_output(OMW_GPIO_PIN14,LOW);
+
+omw_gpio_init(OMW_GPIO_PIN15,OMW_GPIO_MODE_IN_FLOATING,OMW_GPIO_DRIVE_STRENTH3);//GPIO15推挽输出：状态floating，output使能，默认输出低	
+omw_gpio_set_output_en(OMW_GPIO_PIN15,ENABLE);
+omw_gpio_set_output(OMW_GPIO_PIN15,LOW);
 	// 使能LED的IO
-	omw_gpio_set_output_en(OMW_GPIO_PIN15, ENABLE);
 	// 设置0、1、2为输入上拉高电平
 	omw_gpio_init(OMW_GPIO_PIN0, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
 	omw_gpio_init(OMW_GPIO_PIN1, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
