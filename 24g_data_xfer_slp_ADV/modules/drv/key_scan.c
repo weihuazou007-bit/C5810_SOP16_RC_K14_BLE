@@ -352,6 +352,19 @@ void key_exit_sleep(void)
 
     FPBIE = 0; 
 }
+#else
+void key_enter_sleep(void)
+{
+    omw_gpio_set_output(OMW_GPIO_PIN10,LOW);
+    omw_gpio_set_output(OMW_GPIO_PIN11,LOW);
+    omw_gpio_set_output(OMW_GPIO_PIN12,LOW);
+    omw_gpio_set_output(OMW_GPIO_PIN14,LOW);
+    omw_gpio_set_output(OMW_GPIO_PIN15,LOW);
+
+    omw_gpio_init(OMW_GPIO_PIN0, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
+	omw_gpio_init(OMW_GPIO_PIN1, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
+	omw_gpio_init(OMW_GPIO_PIN2, OMW_GPIO_MODE_IN_PULL_UP, OMW_GPIO_DRIVE_STRENTH0);
+}
 #endif
 #if 0
 void key_dump_scan_value(void)

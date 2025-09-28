@@ -47,7 +47,7 @@
 #define OMW_GPIO_WAKEUP_MASK      0    // 高电平唤醒不用
 #define OMW_GPIO_nWAKEUP_MASK     0x000007    // GPIO0,1,2 低电平唤醒
 #define OMW_UNUSED_GPIO_MASK      0xC723F8    // 
-#define OMW_WHEN_SLEEP_GPIO_MASK  0xFFFFF8    // 睡眠时保留0,1,2可唤醒
+#define OMW_WHEN_SLEEP_GPIO_MASK  0xFFA3F8    // 置0休眠前用到的GPIO口保持状态，置1设置成高阻态
 
 
 #else

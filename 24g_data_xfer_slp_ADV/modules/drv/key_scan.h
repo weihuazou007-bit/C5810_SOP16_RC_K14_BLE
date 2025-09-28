@@ -154,6 +154,7 @@ extern void key_scan(void);
 extern uint8_t key_is_pressed();
 extern void key_enter_sleep(void);
 extern void key_exit_sleep(void);
+extern void key_enter_sleep(void);
 
 extern void key_dump_scan_value(void);
 void key_scan_init(void);

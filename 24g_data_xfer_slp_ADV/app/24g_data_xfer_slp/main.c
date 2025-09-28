@@ -10,21 +10,31 @@
 #include "omw_wdt.h"
 #include "t100x_hal_2g4.h"
 #include "key_scan.h"
+//滚码处理
+#define ROLLING_CODE_ADDR 0x1F803F10
+uint8_t Tx_Rolling_Code[8] = {0};
+void Get_Rolling_Code(void)
+{
+    uint8_t sRolling_Code[8] = {0};
+    uint32_t sRolling_sum = REG_RD(ROLLING_CODE_ADDR);
+    sRolling_Code[0] = (sRolling_sum >> 0);
+    sRolling_Code[1] = (sRolling_sum >> 8);
+    sRolling_Code[2] = (sRolling_sum >> 16);
+    sRolling_Code[3] = (sRolling_sum >> 24);
+    sRolling_sum = REG_RD(ROLLING_CODE_ADDR + 4);
+    sRolling_Code[4] = (sRolling_sum >> 0);
+    sRolling_Code[5] = (sRolling_sum >> 8);
+    sRolling_Code[6] = (sRolling_sum >> 16);
+    sRolling_Code[7] = (sRolling_sum >> 24);
 
+    memcpy(Tx_Rolling_Code, sRolling_Code, 8);
+}
 
 // only for demo
 #define SLEEP_ELAPSE 0xFFFFFFFF // ms
 #define PAYLOAD_WIDTH 11        // 2 bytes header + 4 bytes rolling code + 2 bytes cmd + 1 bytes seq + 1 bytes crc
 #define APP_PKT_HEADER1 0x55
 #define APP_PKT_HEADER2 0xAA
-
-#define ROLLING_CODE_ADDR1 0x1F803F14
-#define ROLLING_CODE_ADDR2 0x1F803F15
-#define ROLLING_CODE_ADDR3 0x1F803F16
-#define ROLLING_CODE_ADDR4 0x1F803F17
-#define ROLLING_CODE_ADDR5 0x1F803F18
-#define ROLLING_CODE_ADDR6 0x1F803F19
-
 #define RF_PKT_ID_HEADER1 0+13
 #define RF_PKT_ID_HEADER2 1+13
 #define RF_PKT_ID_ADDR3 2+13
@@ -118,6 +128,9 @@ uint8_t tx_ble_adv_data_buf[] = {
     0x0C, 0xAA,                 // 长度，类型   
     0x78, 0x9F, 0x04, 0x43, 0x08,0x99, 0xAA ,0xBB,0xCC,0xDD,0xEE// 第13位开始数据
 };
+
+
+
 //CRC: 1 byte
 uint8_t app_check_sum(uint8_t *buf, int len) // 获取校验和
 {
@@ -180,12 +193,19 @@ uint8_t omw_sleep_wkup_worker(uint32_t wkup_type)
 }
 void app_tx_packet_fixed_frames(void)
 {
+    g_app_rf_pkt_buf[2] = Tx_Rolling_Code[5];
+    g_app_rf_pkt_buf[3] = Tx_Rolling_Code[4];
+    g_app_rf_pkt_buf[4] = Tx_Rolling_Code[3];
+    g_app_rf_pkt_buf[5] = Tx_Rolling_Code[2];
+    g_app_rf_pkt_buf[6] = Tx_Rolling_Code[1];
+    g_app_rf_pkt_buf[7] = Tx_Rolling_Code[0];
+
     g_app_rf_pkt_buf[RF_PKT_ID_HEADER1] = APP_PKT_HEADER1;
     g_app_rf_pkt_buf[RF_PKT_ID_HEADER2] = APP_PKT_HEADER2;
-    g_app_rf_pkt_buf[RF_PKT_ID_ADDR3] = REG_RD(ROLLING_CODE_ADDR4);
-    g_app_rf_pkt_buf[RF_PKT_ID_ADDR2] = REG_RD(ROLLING_CODE_ADDR3);
-    g_app_rf_pkt_buf[RF_PKT_ID_ADDR1] = REG_RD(ROLLING_CODE_ADDR2);
-    g_app_rf_pkt_buf[RF_PKT_ID_ADDR0] = REG_RD(ROLLING_CODE_ADDR1);
+    g_app_rf_pkt_buf[RF_PKT_ID_ADDR3] =  Tx_Rolling_Code[3];
+    g_app_rf_pkt_buf[RF_PKT_ID_ADDR2] =  Tx_Rolling_Code[2];
+    g_app_rf_pkt_buf[RF_PKT_ID_ADDR1] =  Tx_Rolling_Code[1];
+    g_app_rf_pkt_buf[RF_PKT_ID_ADDR0] =  Tx_Rolling_Code[0];
 }
 
 void test_tx_packet(void)
@@ -442,17 +462,11 @@ int main(void)
     omw_svc_2g4_en_whiten_rx(1);
     hc_gpio_init();
 	hc_Timer_init();
+    Get_Rolling_Code();
     omw_sleep_set_sleep_len(SLEEP_ELAPSE);
     omw_svc_2g4_set_idle(); // 2.4G进入idle模式
 	omw_wdt_en(ENABLE);
-
-    tx_ble_adv_data_buf[2] = REG_RD(ROLLING_CODE_ADDR6);
-	tx_ble_adv_data_buf[3] = REG_RD(ROLLING_CODE_ADDR5);
-	tx_ble_adv_data_buf[4] = REG_RD(ROLLING_CODE_ADDR4);
-	tx_ble_adv_data_buf[5] = REG_RD(ROLLING_CODE_ADDR3);
-	tx_ble_adv_data_buf[6] = REG_RD(ROLLING_CODE_ADDR2);
-	tx_ble_adv_data_buf[7] = REG_RD(ROLLING_CODE_ADDR1);
-
+    
     while(1)
     {
         #ifdef OMW_2G4_ROLE_SLAVE_ON_SLP
@@ -529,12 +543,12 @@ int main(void)
                 omw_timer_it_en(TIMER0, DISABLE);
                 // 组包函数
                 test_tx_packet();
-                printf("Packet Data: ");
-                for (int i = 0; i < sizeof(g_app_rf_pkt_buf); i++)
-                {
-                    printf("%02X ", g_app_rf_pkt_buf[i]); // 打印为两位十六进制
-                }
-                printf("\n");
+                // printf("Packet Data: ");
+                // for (int i = 0; i < sizeof(g_app_rf_pkt_buf); i++)
+                // {
+                //     printf("%02X ", g_app_rf_pkt_buf[i]); // 打印为两位十六进制
+                // }
+                // printf("\n");
                 omw_svc_2g4_tx_data((uint8_t *)g_app_rf_pkt_buf, sizeof(g_app_rf_pkt_buf), 62, 38);
                 while (rf_2g4_mgr.status_WTR == 1)
                 {
@@ -548,10 +562,10 @@ int main(void)
                 // printf("222222222222222\n");
 #if DEVELOPMENT_BOARDS_ENABLE // 开发板亮灯（负逻辑）
                 omw_gpio_set_output(OMW_GPIO_PIN17, HIGH);
-#else // 芯片亮灯（正逻辑）
-                omw_gpio_set_output(OMW_GPIO_PIN15, LOW);
+#else                         // 芯片亮灯（正逻辑）
+                key_enter_sleep();
                 omw_sleep_goto_sleep();
-				omw_svc_2g4_set_idle(); // 2.4G进入idle模式
+                omw_svc_2g4_set_idle(); // 2.4G进入idle模式
 #endif
             }
         }
